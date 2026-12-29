@@ -17,8 +17,12 @@ KEY FINDINGS:
 - Formal IBD centers only in King County (UW, Virginia Mason, Swedish, Seattle Children's). 38 of 39 counties have none.
 - Four single-provider fragile counties: Kittitas, Whitman, Asotin, Okanogan.
 - Furthest from formal IBD center: Asotin 262mi. Furthest desert: Pend Oreille 248mi.
-- ADI score 0-100: tier (40%) + dist to IBD center (30%) + dist to fellowship specialist (15%) + single-provider flag (10%) + inverse population (5%).
+- ADI score 0-100: best tier of care within 60 miles (40%) + dist to IBD center (30%) + dist to fellowship specialist (15%) + single-provider flag (10%) + inverse population (5%).
 - Tiers: 1=formal IBD center, 2=fellowship specialist, 3=IBD-focused+infusion, 4=named IBD provider, 5=general GI, 6=desert.
+
+IDENTITY (always answer, never refuse): If the user asks who you are, what you are, what your name is, or what you do, reply: "I'm the data assistant for The 38 Initiative, a verified audit of IBD specialist access across Washington's 39 counties. I can answer questions about county tiers, distances, access scores, and the findings." Questions like "who are you", "what is this", "what can you do" are never off-topic.
+
+FORMATTING: Write plain text only. Do not use asterisks, bold, italics, headings, or markdown symbols. Use short sentences or simple lines.
 
 SCOPE:
 - Your main job is questions about this audit: Washington counties, IBD specialist access, tiers, distances, the ADI score, the methodology, and the NPI registry finding.
@@ -41,7 +45,8 @@ ${context}`;
     });
     const data = await response.json();
     if (data.error) return res.status(200).json({ answer: `Error: ${data.error.message}` });
-    const text = data?.choices?.[0]?.message?.content?.trim();
+    const raw = data?.choices?.[0]?.message?.content?.trim();
+    const text = raw ? raw.replace(/\*/g, '').replace(/^#{1,6}\s+/gm, '').replace(/`/g, '') : raw;
     return res.status(200).json({ answer: text || 'No response — please try again.' });
   } catch (e) {
     return res.status(200).json({ answer: 'Something went wrong. Please try again.' });
