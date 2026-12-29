@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The 38 Initiative — Washington IBD Care Access</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -22,6 +22,7 @@
     --t4:#D9B84A; --t5:#CE7B3F; --t6:#B4443F; --tnone:#43201F;
   }
 
+  input,select,textarea,button{ font-family:inherit; }
   body{
     font-family:'Inter',system-ui,sans-serif;
     background:var(--ink); color:var(--bone);
@@ -35,14 +36,14 @@
   @media(max-width:640px){ .wrap{ padding:0 20px; } }
 
   .eyebrow{
-    font-family:'IBM Plex Mono',monospace; font-size:10.5px; font-weight:500;
+    font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:10.5px; font-weight:500;
     letter-spacing:.18em; text-transform:uppercase; color:var(--bone-faint);
   }
 
   /* ---------- HERO ---------- */
   header{ padding:56px 0 0; }
   .hero-thesis{
-    font-family:'Syne',sans-serif;
+    font-family:'Inter',sans-serif;
     font-family:'Inter',sans-serif; font-weight:300;
     font-size:clamp(28px,4.4vw,46px); line-height:1.18; letter-spacing:-.015em;
     max-width:19ch; margin:20px 0 0; color:#fff;
@@ -61,7 +62,7 @@
   .stat{ padding:18px 22px 18px 0; border-right:1px solid var(--rule-soft); }
   .stat:last-child{ border-right:none; }
   .stat-num{
-    font-family:'IBM Plex Mono',monospace; font-size:25px; font-weight:400;
+    font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:25px; font-weight:400;
     line-height:1; letter-spacing:-.02em; color:var(--bone) !important; display:block;
   }
   .stat:first-child .stat-num{ color:var(--t6) !important; }
@@ -81,7 +82,7 @@
     padding:24px 26px;
   }
   .finder-title{
-    font-family:'Syne',sans-serif;
+    font-family:'Inter',sans-serif;
     font-family:'Inter',sans-serif; font-weight:400; font-size:21px;
     color:#fff; letter-spacing:-.01em; margin-bottom:4px;
   }
@@ -110,18 +111,18 @@
   .radius-box{ border-bottom:1px solid var(--rule); padding-bottom:20px; margin-bottom:20px; }
   .radius-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:18px; margin-bottom:16px; }
   .radius-title{
-    font-family:'Syne',sans-serif;
+    font-family:'Inter',sans-serif;
     font-family:'Inter',sans-serif; font-weight:400; font-size:18px; color:#fff; letter-spacing:-.01em;
   }
   .radius-sub{ font-size:12.5px; color:var(--bone-faint); margin-top:3px; max-width:52ch; }
   .radius-sub strong{ color:var(--bone-dim); font-weight:500; }
   .radius-readout{ text-align:right; flex-shrink:0; }
   .radius-readout > span{
-    font-family:'IBM Plex Mono',monospace; font-size:30px; font-weight:400; color:var(--bone); letter-spacing:-.02em;
+    font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:30px; font-weight:400; color:var(--bone); letter-spacing:-.02em;
   }
   .radius-unit{ font-size:14px !important; color:var(--bone-faint) !important; }
   #radTime{
-    font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--bone-faint);
+    font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:10.5px; color:var(--bone-faint);
     margin-top:3px; letter-spacing:.06em;
   }
   #radius{
@@ -137,11 +138,11 @@
   #radius::-moz-range-thumb{ width:13px; height:13px; border-radius:50%; background:var(--bone); border:none; }
   .radius-ticks{
     display:flex; justify-content:space-between;
-    font-family:'IBM Plex Mono',monospace; font-size:9.5px;
+    font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:9.5px;
     color:rgba(228,224,214,.24); letter-spacing:.06em; margin-top:1px;
   }
   .radius-origin{
-    font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.06em;
+    font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:10.5px; letter-spacing:.06em;
     color:var(--bone-dim); margin-top:14px;
   }
   .radius-origin strong{ color:var(--bone); font-weight:500; }
@@ -176,23 +177,23 @@
     color:#fff; letter-spacing:-.015em; line-height:1.15;
   }
   .info-tierbadge{
-    display:inline-block; font-family:'IBM Plex Mono',monospace;
+    display:inline-block; font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums;
     font-size:10px; letter-spacing:.1em; text-transform:uppercase;
     padding:4px 9px; border-radius:2px; margin:12px 0 18px; font-weight:500;
   }
   .info-row{ margin-bottom:16px; }
   .info-row-label{
-    font-family:'IBM Plex Mono',monospace; font-size:9.5px; letter-spacing:.14em;
+    font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:9.5px; letter-spacing:.14em;
     text-transform:uppercase; color:var(--bone-faint); margin-bottom:5px;
   }
   .info-row-value{ font-size:13.5px; color:var(--bone); line-height:1.55; }
-  .info-big{ font-family:'IBM Plex Mono',monospace; font-size:27px; font-weight:400; color:#fff; }
+  .info-big{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:27px; font-weight:400; color:#fff; }
 
   /* ---------- TIER DEFINITIONS ---------- */
   .tierdefs{ max-width:1120px; margin:52px auto 0; padding:0 32px; }
   @media(max-width:640px){ .tierdefs{ padding:0 20px; } }
   .tierdefs-head h2{
-    font-family:'Syne',sans-serif;
+    font-family:'Inter',sans-serif;
     font-family:'Inter',sans-serif; font-weight:400; font-size:27px;
     color:#fff; letter-spacing:-.015em; margin:9px 0 6px;
   }
@@ -202,12 +203,12 @@
   .tiercard{ background:var(--panel-2); padding:22px 24px; }
   .tiercard-top{ display:flex; align-items:baseline; gap:9px; margin-bottom:13px; flex-wrap:wrap; }
   .tierdot{ width:9px; height:9px; border-radius:1px; background:var(--tc); flex-shrink:0; align-self:center; }
-  .tiernum{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--tc); font-weight:500; }
+  .tiernum{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--tc); font-weight:500; }
   .tiername{ font-family:'Inter',sans-serif; font-size:17px; font-weight:400; color:#fff; letter-spacing:-.01em; }
   .tierdef,.tiermeans{ font-size:13px; color:var(--bone-dim); margin-bottom:10px; line-height:1.6; }
   .tierdef strong,.tiermeans strong{ color:var(--bone); font-weight:600; }
   .tierwhere{
-    font-family:'IBM Plex Mono',monospace; font-size:10.5px; line-height:1.65;
+    font-family:'Inter',sans-serif; font-size:12.5px; line-height:1.65;
     color:var(--bone-faint); border-top:1px solid var(--rule-soft); padding-top:11px; margin-top:2px;
   }
   .tiernote{
@@ -220,15 +221,15 @@
   .update-note{ max-width:1120px; margin:44px auto 0; padding:0 32px; }
   @media(max-width:640px){ .update-note{ padding:0 20px; } }
   .update-inner{
-    font-family:'IBM Plex Mono',monospace; font-size:10.5px; line-height:1.7;
+    font-family:'Inter',sans-serif; font-size:12.5px; line-height:1.7;
     color:var(--bone-faint); border-top:1px solid var(--rule); padding-top:16px;
   }
   .update-inner strong{ color:var(--bone-dim); font-weight:500; }
   .update-inner code{ color:var(--t4); }
   footer{
     max-width:1120px; margin:22px auto 0; padding:22px 32px 56px;
-    font-family:'IBM Plex Mono',monospace; font-size:10px; line-height:1.8;
-    color:rgba(228,224,214,.26); letter-spacing:.04em;
+    font-family:'Inter',sans-serif; font-size:12px; line-height:1.8;
+    color:rgba(228,224,214,.26); letter-spacing:.01em;
   }
   @media(max-width:640px){ footer{ padding:22px 20px 44px; } }
 
@@ -241,17 +242,17 @@
   .adi-toggle[aria-pressed="true"]{ border-color:var(--t6); background:rgba(180,68,63,.12); }
   .adi-pip{ width:9px; height:9px; border-radius:2px; background:var(--bone-faint); flex-shrink:0; transition:background .2s; }
   .adi-toggle[aria-pressed="true"] .adi-pip{ background:var(--t6); }
-  .adi-badge{ font-family:"IBM Plex Mono",monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; background:rgba(180,68,63,.22); color:var(--t6); padding:2px 6px; border-radius:2px; }
+  .adi-badge{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:9px; letter-spacing:.14em; text-transform:uppercase; background:rgba(180,68,63,.22); color:var(--t6); padding:2px 6px; border-radius:2px; }
   .adi-desc{ font-size:11.5px; color:var(--bone-faint); margin:7px 0 0; line-height:1.55; }
   .info-adi-row{ display:flex; align-items:center; gap:8px; margin-bottom:14px; }
-  .info-adi-score{ font-family:"IBM Plex Mono",monospace; font-size:26px; font-weight:400; line-height:1; flex-shrink:0; }
+  .info-adi-score{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:26px; font-weight:400; line-height:1; flex-shrink:0; }
   .info-adi-track{ flex:1; height:4px; border-radius:2px; background:var(--rule); overflow:hidden; }
   .info-adi-fill{ height:100%; border-radius:2px; }
-  .info-adi-lbl{ font-size:10px; font-family:"IBM Plex Mono",monospace; color:var(--bone-faint); flex-shrink:0; }
+  .info-adi-lbl{ font-size:10px; font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; color:var(--bone-faint); flex-shrink:0; }
   .chat-wrap{ margin-top:22px; background:var(--panel-2); border:1px solid var(--rule); border-radius:3px; overflow:hidden; }
   .chat-header{ display:flex; align-items:center; gap:12px; padding:13px 18px; border-bottom:1px solid var(--rule-soft); }
-  .chat-badge{ font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.14em; text-transform:uppercase; background:rgba(180,68,63,.18); color:var(--t6); padding:3px 8px; border-radius:2px; flex-shrink:0; }
-  .chat-sub{ font-size:11.5px; color:var(--bone-faint); font-family:"IBM Plex Mono",monospace; letter-spacing:.04em; }
+  .chat-badge{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:10px; letter-spacing:.14em; text-transform:uppercase; background:rgba(180,68,63,.18); color:var(--t6); padding:3px 8px; border-radius:2px; flex-shrink:0; }
+  .chat-sub{ font-size:12.5px; color:var(--bone-faint); font-family:"Inter",sans-serif; }
   .chat-log{ padding:16px 18px; display:flex; flex-direction:column; gap:10px; max-height:300px; overflow-y:auto; min-height:70px; }
   .chat-msg{ font-size:14px; line-height:1.65; padding:10px 14px; border-radius:8px; max-width:90%; }
   .chat-msg.bot{ background:rgba(228,224,214,.05); color:var(--bone); border:1px solid var(--rule-soft); align-self:flex-start; }
@@ -264,7 +265,7 @@
   #chatInput::placeholder{ color:var(--bone-faint); }
   #chatSend{ padding:10px 18px; border:none; border-radius:2px; background:var(--t6); color:#fff; font-family:inherit; font-weight:600; font-size:14px; cursor:pointer; }
   #chatSend:disabled{ opacity:.4; cursor:default; }
-  .chat-disc{ font-size:10px; color:var(--bone-faint); padding:8px 18px; border-top:1px solid var(--rule-soft); font-family:"IBM Plex Mono",monospace; }
+  .chat-disc{ font-size:11.5px; color:var(--bone-faint); padding:8px 18px; border-top:1px solid var(--rule-soft); font-family:"Inter",sans-serif; }
 
   /* ===== BRAND STAGE ===== */
   .brandstage{ height:340vh; position:relative; --sg:1; --lockw:min(72vw,980px); }
@@ -295,7 +296,7 @@
     will-change:transform; }
   .ltr.sp{ width:.34em; }
   .lettergroup .ltr:last-child{ margin-right:-.14em; }
-  .ltr.num{ color:var(--t6); font-family:'IBM Plex Mono',monospace; letter-spacing:.10em; }
+  .ltr.num{ color:var(--t6); font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; letter-spacing:.10em; }
   .introline{ position:absolute; top:clamp(90px,16vh,180px); left:0; right:0; text-align:center;
     margin:0; padding:0 24px; font-family:'Inter',sans-serif; font-weight:600;
     font-size:clamp(20px,3vw,34px); color:#FFFFFF; line-height:1.35; letter-spacing:-.015em;
@@ -303,7 +304,7 @@
     text-shadow:0 2px 26px var(--ink), 0 0 60px var(--ink); animation:introGlow 2.6s ease-in-out infinite; }
   @keyframes introGlow{ 0%,100%{ text-shadow:0 0 0 rgba(255,255,255,0), 0 2px 26px var(--ink); }
     50%{ text-shadow:0 0 26px rgba(255,255,255,.42), 0 2px 26px var(--ink); } }
-  .introline-sub{ display:block; margin-top:16px; font-family:'IBM Plex Mono',monospace;
+  .introline-sub{ display:block; margin-top:16px; font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums;
     font-size:11.5px; letter-spacing:.24em; text-transform:uppercase; color:var(--bone-dim); animation:none; }
   .tagline{ font-family:'Inter',sans-serif; font-size:clamp(13px,1.6vw,17px); font-weight:400;
     color:var(--bone-dim); line-height:1.55; max-width:46ch; text-align:center;
@@ -312,7 +313,7 @@
   .tagline strong{ color:var(--bone); font-weight:700; }
   .scrollcue{ position:absolute; bottom:30px; left:50%; transform:translateX(-50%); z-index:20;
     display:flex; flex-direction:column; align-items:center; gap:10px; }
-  .scrollcue-word{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.22em;
+  .scrollcue-word{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:10px; letter-spacing:.22em;
     text-transform:uppercase; color:var(--bone-dim); }
   .scrollcue-line{ width:1px; height:52px; background:linear-gradient(var(--rule),transparent);
     position:relative; overflow:hidden; }
@@ -321,10 +322,10 @@
   @keyframes cueRun{ 0%{transform:translateY(0);} 60%,100%{transform:translateY(104px);} }
   .postbrand{ position:relative; z-index:2; background:var(--ink); }
   header{ padding:0; }
-  .hero-kicker{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.18em;
+  .hero-kicker{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:10.5px; letter-spacing:.18em;
     text-transform:uppercase; color:var(--bone-faint); margin:clamp(60px,8vw,96px) 0 0; }
   .hero-thesis{
-    font-family:'Syne',sans-serif; font-family:'Inter',sans-serif; font-weight:300; margin-top:16px;
+    font-family:'Inter',sans-serif; font-weight:300; margin-top:16px;
     font-size:clamp(30px,4.8vw,52px); line-height:1.14; letter-spacing:-.035em;
     max-width:24ch; color:#FFFFFF; text-wrap:balance; }
   .hero-thesis em{ font-style:italic; font-weight:400; color:var(--t6); }
@@ -340,12 +341,12 @@
     transition:transform .32s cubic-bezier(.2,.7,.3,1); margin-top:-3px; }
   .findings-toggle[aria-expanded="true"] .ft-chev{ transform:rotate(45deg); margin-top:2px; }
   .ft-label{
-    font-family:'Syne',sans-serif; font-family:'Inter',sans-serif; font-size:19px; font-weight:600;
+    font-family:'Inter',sans-serif; font-size:19px; font-weight:600;
     letter-spacing:-.01em; color:#FFFFFF; }
-  .ft-count{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em;
+  .ft-count{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:10px; letter-spacing:.14em;
     text-transform:uppercase; color:var(--bone-faint); margin-left:auto; }
   .findings-toggle:hover .ft-label{
-    font-family:'Syne',sans-serif; color:var(--t6); }
+    font-family:'Inter',sans-serif; color:var(--t6); }
   .findings-panel{ display:grid; grid-template-rows:0fr; transition:grid-template-rows .5s cubic-bezier(.22,.75,.25,1); }
   .findings-panel > *{ overflow:hidden; }
   .findings-panel.open{ grid-template-rows:1fr; }
@@ -357,10 +358,10 @@
   .findings-panel.open .findings-list li:nth-child(1){ transition-delay:.06s; }
   .findings-panel.open .findings-list li:nth-child(2){ transition-delay:.16s; }
   .findings-panel.open .findings-list li:nth-child(3){ transition-delay:.26s; }
-  .f-num{ font-family:'IBM Plex Mono',monospace; font-size:23px; font-weight:400; color:var(--t6);
+  .f-num{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:23px; font-weight:400; color:var(--t6);
     letter-spacing:-.03em; line-height:1.05; text-align:right; padding-top:2px; white-space:nowrap; }
   .f-text{ font-size:14.5px; line-height:1.68; color:var(--bone-dim); }
-  .findings-note{ font-family:'IBM Plex Mono',monospace; font-size:10px; line-height:1.7;
+  .findings-note{ font-family:'Inter',sans-serif; font-size:12px; line-height:1.7;
     color:var(--bone-faint); max-width:82ch; padding-top:14px; border-top:1px solid var(--rule-soft); }
   @media(max-width:640px){ .findings-list li{ grid-template-columns:1fr; gap:5px; }
     .f-num{ text-align:left; font-size:20px; } }
@@ -372,9 +373,9 @@
 
   /* footer */
   footer{ max-width:1120px; margin:44px auto 0; padding:30px 32px 60px; border-top:1px solid var(--rule-soft); }
-  .foot-line{ font-family:'IBM Plex Mono',monospace; font-size:10px; line-height:1.8;
-    color:var(--bone-faint); letter-spacing:.04em; max-width:78ch; margin:0; }
-  .foot-mark{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.14em;
+  .foot-line{ font-family:'Inter',sans-serif; font-size:12px; line-height:1.8;
+    color:var(--bone-faint); letter-spacing:.01em; max-width:78ch; margin:0; }
+  .foot-mark{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:10px; letter-spacing:.14em;
     color:var(--bone-faint); margin:14px 0 0; }
   @media(max-width:640px){ footer{ padding:26px 20px 48px; } }
 
@@ -393,22 +394,24 @@
 
   .changelog-section{ padding:clamp(52px,7vw,80px) 0; border-top:1px solid var(--rule-soft); }
   .changelog-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:32px; flex-wrap:wrap; margin-bottom:28px; }
-  .changelog-title{ font-family:'Syne',sans-serif; font-size:clamp(22px,3vw,32px); font-weight:700; color:#fff; margin:8px 0 6px; letter-spacing:-.02em; }
+  .changelog-title{ font-family:'Inter',sans-serif; font-size:clamp(22px,3vw,32px); font-weight:700; color:#fff; margin:8px 0 6px; letter-spacing:-.02em; }
   .changelog-sub{ font-size:13.5px; color:var(--bone-faint); max-width:60ch; line-height:1.6; }
-  .data-stamp{ font-family:'IBM Plex Mono',monospace; font-size:10px; letter-spacing:.08em; color:var(--t4); margin-bottom:8px; }
-  .changelog-meta{ font-family:'IBM Plex Mono',monospace; font-size:11px; letter-spacing:.08em; color:var(--bone-faint); text-align:right; flex-shrink:0; }
+  .data-stamp{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:10px; letter-spacing:.08em; color:var(--t4); margin-bottom:8px; }
+  .changelog-meta{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:11px; letter-spacing:.08em; color:var(--bone-faint); text-align:right; flex-shrink:0; }
   .changelog-meta strong{ color:var(--bone-dim); display:block; font-size:13px; margin-bottom:3px; }
   .changelog-list{ display:flex; flex-direction:column; gap:1px; background:var(--rule-soft); border:1px solid var(--rule-soft); border-radius:3px; overflow:hidden; }
   .changelog-loading{ padding:22px 20px; font-size:13px; color:var(--bone-faint); background:var(--panel-2); }
   .cl-entry{ background:var(--panel-2); padding:16px 20px; display:grid; grid-template-columns:90px 1fr auto; gap:14px; align-items:start; }
-  .cl-date{ font-family:'IBM Plex Mono',monospace; font-size:10.5px; letter-spacing:.06em; color:var(--bone-faint); padding-top:2px; }
+  .cl-date{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:10.5px; letter-spacing:.06em; color:var(--bone-faint); padding-top:2px; }
   .cl-body{}
   .cl-county{ font-size:14px; font-weight:600; color:#fff; margin-bottom:3px; }
   .cl-note{ font-size:13px; color:var(--bone-dim); line-height:1.55; }
-  .cl-status{ font-family:'IBM Plex Mono',monospace; font-size:9px; letter-spacing:.12em; text-transform:uppercase; padding:3px 8px; border-radius:2px; flex-shrink:0; margin-top:2px; }
+  .cl-status{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; font-size:9px; letter-spacing:.12em; text-transform:uppercase; padding:3px 8px; border-radius:2px; flex-shrink:0; margin-top:2px; }
   .cl-status.verified{ background:rgba(47,107,79,.2); color:#4E9B6B; }
   .cl-status.unverified{ background:rgba(217,184,74,.15); color:var(--t4); }
   .cl-status.info{ background:rgba(228,224,214,.08); color:var(--bone-faint); }
+  .foot-mission{ max-width:64ch; margin:0 0 22px; text-align:left; font-family:'Inter',sans-serif; font-size:14px; line-height:1.65; color:var(--bone-dim); }
+  .foot-mission strong{ color:var(--bone); font-weight:600; }
 </style>
 </head>
 <body>
@@ -432,7 +435,7 @@
   <div class="wrap">
     <p class="hero-kicker reveal">Inflammatory bowel disease specialist access &middot; Washington State</p>
     <p class="hero-thesis reveal">248 miles is not a distance.<br>It's a <em>decision</em>.</p>
-    <p class="hero-sub reveal">That is the straight-line distance from Newport, in Pend Oreille County, to the nearest multidisciplinary IBD center. Pend Oreille has no gastroenterologist at all &mdash; one of eleven Washington counties with none. This map audits inflammatory bowel disease specialist access across all thirty-nine counties, verified county by county against hospital programs, physician records, and specialty directories.</p>
+    <p class="hero-sub reveal">That is the straight-line distance from Newport, in Pend Oreille County, to the nearest multidisciplinary IBD center. Pend Oreille has no gastroenterologist at all &mdash; one of twelve Washington counties with none. This map audits inflammatory bowel disease specialist access across all thirty-nine counties, verified county by county against hospital programs, physician records, and specialty directories.</p>
 
     <div class="findings reveal">
       <div class="findings-rule"></div>
@@ -448,7 +451,7 @@
           <li><span class="f-num">~6,100</span><span class="f-text">estimated IBD patients live more than 200 miles from a multidisciplinary IBD center. All four in Washington sit in King County. The furthest county, Asotin, is 262 miles out.</span></li>
           <li><span class="f-num">4</span><span class="f-text">Washington counties are one physician retirement away from losing their local specialist: Kittitas, Whitman, Asotin, and Okanogan each have a single gastroenterologist. One resignation creates a new desert overnight — and the NPI registry would not flag it in time.</span></li>
         </ul>
-        <p class="findings-note">Patient counts apply a 1% IBD prevalence estimate to 2025 county population figures; county classifications and distances are verified individually. Distances are straight-line.</p>
+        <p class="findings-note">Patient counts apply a 0.8% IBD prevalence estimate to county population figures; county classifications and distances are verified individually. Distances are straight-line.</p>
       </div>
     </div>
 
@@ -477,7 +480,7 @@
       <span class="chat-sub">Explore the audit data &middot; ask about any county, tier, or finding</span>
     </div>
     <div class="chat-log" id="chatLog">
-      <div class="chat-msg bot">Ask me anything about the audit data — county tiers, access deprivation scores, distances, the NPI correction, or how counties compare. Try: <em>"Which counties are one retirement away from becoming a desert?"</em> or <em>"How many people live in the six counties the NPI wrongly called empty?"</em></div>
+      <div class="chat-msg bot">Ask me anything about the audit data — county tiers, access deprivation scores, distances, the NPI correction, or how counties compare. Try: <em>"Which counties are one retirement away from becoming a desert?"</em> or <em>"How many people live in the five counties the NPI wrongly called empty?"</em></div>
     </div>
     <div class="chat-input-row">
       <input type="text" id="chatInput" placeholder="Ask about a county, tier, finding, or the NPI correction…" autocomplete="off">
@@ -583,6 +586,73 @@
 </div>
 
 
+<section class="sim-section reveal" id="simSection">
+  <style>
+    .sim-section{ padding:clamp(52px,7vw,80px) 0; border-top:1px solid var(--rule-soft); }
+    .sim-title{ font-family:'Inter',sans-serif; font-size:clamp(22px,3vw,32px); font-weight:700; color:#fff; margin:8px 0 6px; letter-spacing:-.02em; }
+    .sim-sub{ font-size:13.5px; color:var(--bone-faint); max-width:64ch; line-height:1.6; margin-bottom:22px; }
+    .sim-controls{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+    .sim-controls select{ background:var(--panel); color:var(--bone); border:1px solid var(--rule); border-radius:3px; padding:11px 14px; font-family:'Inter',sans-serif; font-size:14px; min-width:210px; }
+    .sim-btn{ background:var(--bone); color:var(--ink); border:none; border-radius:3px; padding:11px 20px; font-family:'Inter',sans-serif; font-weight:600; font-size:14px; cursor:pointer; }
+    .sim-btn.ghost{ background:transparent; color:var(--bone-dim); border:1px solid var(--rule); font-weight:500; }
+    .sim-btn:disabled{ opacity:.4; cursor:default; }
+    .sim-msg{ min-height:20px; font-size:13.5px; color:var(--bone-dim); margin-bottom:14px; font-family:'Inter',sans-serif; }
+    .sim-grid{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:28px; align-items:start; }
+    #simMap svg{ width:100%; height:auto; display:block; }
+    #simMap path.sim-county{ cursor:pointer; stroke:#0D0D0D; stroke-width:1; transition:fill .15s; }
+    .sim-stat{ border-top:1px solid var(--rule-soft); padding:14px 0; }
+    .sim-stat:first-child{ border-top:none; padding-top:0; }
+    .sim-stat-label{ font-size:12.5px; color:var(--bone-faint); margin-bottom:4px; }
+    .sim-stat-vals{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; }
+    .sim-before{ font-size:15px; color:var(--bone-faint); }
+    .sim-arrow{ color:var(--bone-faint); font-size:13px; }
+    .sim-after{ font-size:24px; color:#fff; }
+    .sim-delta{ font-size:12.5px; }
+    .sim-delta.good{ color:#6FBF8B; }
+    .sim-delta.flat{ color:var(--bone-faint); }
+    .sim-ripple{ margin-top:26px; }
+    .sim-ripple h3{ font-size:13px; font-weight:600; color:var(--bone-dim); letter-spacing:.04em; text-transform:uppercase; margin-bottom:8px; font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; }
+    .sim-row{ display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid var(--rule-soft); font-size:14px; color:var(--bone); }
+    .sim-row span:last-child{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; color:var(--bone-dim); font-size:13px; }
+    .sim-added{ font-size:13px; color:var(--bone-dim); margin:0 0 14px; line-height:1.7; }
+    .sim-note{ font-size:12px; color:var(--bone-faint); margin-top:22px; max-width:70ch; line-height:1.6; }
+    .sim-tiers{ display:flex; gap:8px; flex-wrap:wrap; width:100%; }
+    .sim-tier{ display:flex; align-items:center; gap:10px; padding:10px 14px; background:#111; border:1px solid var(--rule); border-radius:4px; color:var(--bone-dim); cursor:pointer; text-align:left; font-size:13px; line-height:1.3; }
+    .sim-tier i{ width:12px; height:12px; border-radius:2px; flex-shrink:0; }
+    .sim-tier b{ display:block; color:var(--bone); font-weight:700; }
+    .sim-tier:hover{ border-color:var(--bone-faint); }
+    .sim-tier.on{ border-color:#fff; background:#1b1b1b; box-shadow:0 0 0 1px #fff inset; }
+    @media (max-width:820px){ .sim-grid{ grid-template-columns:1fr; } }
+  </style>
+  <div class="wrap">
+    <p class="eyebrow section-eyebrow">Planning tool</p>
+    <h2 class="sim-title">Placement simulator</h2>
+    <p class="sim-sub">Choose a type of provider, move across the map, and watch the colors and numbers change live. Click to place one. Distances and access scores are recalculated from the same data as the map above, so you can compare where one new provider helps the most.</p>
+    <div class="sim-controls">
+      <select id="simCounty" aria-label="County" hidden><option value="">Choose a county&hellip;</option></select>
+      <div class="sim-tiers" id="simTiers" role="group" aria-label="Type of provider"><button type="button" class="sim-tier on" data-t="5"><i style="background:#CF7A3C"></i><span><b>Tier 5</b>General GI</span></button><button type="button" class="sim-tier" data-t="4"><i style="background:#D9B84A"></i><span><b>Tier 4</b>IBD-focused</span></button><button type="button" class="sim-tier" data-t="3"><i style="background:#8FBF5A"></i><span><b>Tier 3</b>IBD + infusion</span></button><button type="button" class="sim-tier" data-t="2"><i style="background:#4FA070"></i><span><b>Tier 2</b>Fellowship-trained</span></button><button type="button" class="sim-tier" data-t="1"><i style="background:#2F6F55"></i><span><b>Tier 1</b>IBD center</span></button></div>
+      <select id="simType" aria-label="Type of provider" hidden>
+        <option value="5">General gastroenterologist (Tier 5)</option>
+        <option value="4">IBD-focused gastroenterologist (Tier 4)</option>
+        <option value="3">IBD-focused gastroenterologist with infusion (Tier 3)</option>
+        <option value="2">Fellowship-trained IBD specialist (Tier 2)</option>
+        <option value="1">Formal multidisciplinary IBD center (Tier 1)</option>
+      </select>
+      <button class="sim-btn" id="simAdd" hidden>Add provider</button>
+      <button class="sim-btn ghost" id="simUndo" disabled>Undo</button>
+      <button class="sim-btn ghost" id="simReset" disabled>Reset</button>
+    </div>
+    <div class="sim-msg" id="simMsg">Sandbox: pick a tier above, then move over the map to preview the change. Click a county to place it. On a phone, tap once to preview and again to place.</div>
+    <div class="sim-added" id="simAdded"></div>
+    <div class="sim-grid">
+      <div id="simMap"></div>
+      <div id="simStats"></div>
+    </div>
+    <div class="sim-ripple" id="simRipple"></div>
+    <p class="sim-note">Illustrative only. Scores are measured on the same scale as the map today, so they can be compared before and after. Estimates use the same 0.8 percent prevalence rate and straight-line distances as the rest of the site. It assumes a new provider is supported well enough to stay, so it does not add the single-provider penalty that a lone physician would carry in the real data.</p>
+  </div>
+</section>
+
 <section class="changelog-section reveal">
   <div class="wrap">
     <div class="changelog-head">
@@ -600,6 +670,7 @@
 </section>
 
 <footer>
+  <p class="foot-mission"><strong>Our mission.</strong> To give Washington&rsquo;s health officials the first verified, county-by-county picture of IBD specialist access, so clinics, telehealth, and recruitment support reach the counties where patients have the least local care.</p>
   <p class="foot-line">Data web-verified against hospital IBD programs, physician records, and specialty directories. Distances are straight-line.</p>
   <p class="foot-mark">&copy; 2026 The 38 Initiative</p>
 </footer>
@@ -885,7 +956,7 @@ function drawRadiusCircle(anchor, r){
       g.append("text")
         .attr("x", c[0]).attr("y", c[1] - m*pxPerMile - 4)
         .attr("text-anchor","middle")
-        .attr("font-family","'IBM Plex Mono',monospace")
+        .attr("font-family","'Inter',sans-serif")
         .attr("font-size","8.5px").attr("letter-spacing",".08em")
         .attr("fill","rgba(228,224,214,.32)")
         .text(m);
@@ -911,7 +982,7 @@ function drawRadiusCircle(anchor, r){
     .attr("fill","#0D0D0D").attr("stroke","#E4E0D6").attr("stroke-width",1.3);
 
   g.append("text").attr("x",c[0]+12).attr("y",c[1]+3.5)
-    .attr("font-family","'IBM Plex Mono',monospace").attr("font-size","10px")
+    .attr("font-family","'Inter',sans-serif").attr("font-size","10px")
     .attr("letter-spacing",".1em").attr("fill","#E4E0D6")
     .attr("paint-order","stroke").attr("stroke","#0D0D0D").attr("stroke-width","3.5")
     .text(anchor.name.toUpperCase());
@@ -1113,6 +1184,7 @@ radius.addEventListener("input", applyRadius);
       // now render everything
       if (typeof populateFinder === 'function') populateFinder();
       if (typeof renderMap === 'function') renderMap();
+      if (typeof initSim === 'function') initSim();
 
       // show data freshness
       var meta = document.getElementById('dataStamp');
@@ -1127,5 +1199,164 @@ radius.addEventListener("input", applyRadius);
     });
 })();
 </script>
+<script>
+/* PLACEMENT SIMULATOR */
+(function(){
+  var base=null, picks=[], sim=null, inited=false, svg=null;
+  function $(id){ return document.getElementById(id); }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function fmt(n){ return Math.round(n).toLocaleString(); }
+  function patients(d){ return d.pop*0.008; }
+  function nearestMi(d, maxTier){
+    if (d.tier <= maxTier) return 0;
+    var best = null;
+    for (var t=1; t<=maxTier; t++){ var v=d.nt[t]; if(v && (best===null || v.d<best)) best=v.d; }
+    return best===null ? 350 : best;
+  }
+  function metrics(data){
+    var ds = Object.keys(data).map(function(k){ return data[k]; });
+    var noGI=0, deserts=0, far=0, adiSum=0;
+    ds.forEach(function(d){
+      var p=patients(d);
+      if(d.tier===6){ noGI+=p; deserts++; }
+      if(nearestMi(d,4) > 60) far+=p;
+      adiSum += d.adi;
+    });
+    return { noGI:noGI, deserts:deserts, far:far, adi:adiSum/ds.length };
+  }
+  var RANGE = null;
+  function rawADI(data){
+    var w = ADI_WEIGHTS, maxPop = Math.max.apply(null, Object.keys(data).map(function(k){ return data[k].pop; })), raw = {};
+    Object.keys(data).forEach(function(k){
+      var d = data[k];
+      var dT1 = Math.min((d.nt['1'] ? d.nt['1'].d : 350)/350, 1), dT2 = Math.min((d.nt['2'] ? d.nt['2'].d : 350)/350, 1);
+      var popInv = 1 - Math.log(d.pop+1)/Math.log(maxPop+1);
+      raw[k] = ((d.tier-1)/5)*w.tier + dT1*w.dist_tier1 + dT2*w.dist_tier2 + (d.single?1:0)*w.single_provider + popInv*w.inverse_population;
+    });
+    return raw;
+  }
+  function scoreFixed(data){
+    var raw = rawADI(data);
+    Object.keys(raw).forEach(function(k){
+      var v = (raw[k]-RANGE.mn)/(RANGE.mx-RANGE.mn)*100;
+      data[k].adi = Math.round(Math.max(0, Math.min(100, v))*10)/10;
+    });
+  }
+  var prev = null; /* sandbox preview: {fips,tier} */
+  function build(){
+    sim = clone(base);
+    picks.concat(prev ? [prev] : []).forEach(function(p){
+      var d = sim[p.fips]; if(!d || d.tier <= p.tier) return;
+      d.tier = p.tier; d.care = 'Simulated new provider';
+    });
+    computeNearest(sim); scoreFixed(sim);
+  }
+  function drawMap(){
+    if(!svg) return;
+    var addedSet = {}; picks.forEach(function(p){ if(base[p.fips] && base[p.fips].tier > p.tier) addedSet[p.fips]=1; });
+    var pv = prev && base[prev.fips] && base[prev.fips].tier > prev.tier ? prev.fips : null;
+    svg.selectAll('path.sim-county')
+      .attr('fill', function(d){ var cd=sim[+d.id]; return cd ? TIERS[cd.tier].color : '#222'; })
+      .attr('stroke', function(d){ return (addedSet[+d.id] || +d.id===+pv) ? '#FFFFFF' : '#0D0D0D'; })
+      .attr('stroke-width', function(d){ return (addedSet[+d.id] || +d.id===+pv) ? 2.4 : 1; })
+      .attr('stroke-dasharray', function(d){ return (pv && +d.id===+pv && !addedSet[+d.id]) ? '5 3' : null; });
+    svg.selectAll('path.sim-county').filter(function(d){ return addedSet[+d.id] || +d.id===+pv; }).raise();
+  }
+  function stat(label, b, a, unit, dec){
+    var diff = a - b, good = diff < -0.0001;
+    var bs = dec ? b.toFixed(dec) : fmt(b), as = dec ? a.toFixed(dec) : fmt(a);
+    var ds = good ? ('&minus;' + (dec ? Math.abs(diff).toFixed(dec) : fmt(Math.abs(diff)))) : 'no change';
+    return '<div class="sim-stat"><div class="sim-stat-label">'+label+'</div><div class="sim-stat-vals">'
+      + '<span class="sim-before">'+bs+unit+'</span><span class="sim-arrow">&rarr;</span><span class="sim-after">'+as+unit+'</span>'
+      + '<span class="sim-delta '+(good?'good':'flat')+'">'+ds+(good?unit:'')+'</span></div></div>';
+  }
+  function render(){
+    var m0 = metrics(base), m1 = metrics(sim);
+    $('simStats').innerHTML =
+        stat('IBD patients in counties with no gastroenterologist', m0.noGI, m1.noGI, '', 0)
+      + stat('Counties with no gastroenterologist', m0.deserts, m1.deserts, '', 0)
+      + stat('IBD patients more than 60 miles from an IBD-focused provider', m0.far, m1.far, '', 0)
+      + stat('Average access deprivation score across all 39 counties (ADI)', m0.adi, m1.adi, '', 1);
+    var rows = Object.keys(base).map(function(k){ return { n:base[k].name, a:base[k].adi, b:sim[k].adi, dd:base[k].adi - sim[k].adi }; })
+      .filter(function(r){ return r.dd > 0.05; }).sort(function(x,y){ return y.dd - x.dd; }).slice(0,6);
+    $('simRipple').innerHTML = rows.length
+      ? '<h3>Counties whose scores improve most</h3>' + rows.map(function(r){
+          return '<div class="sim-row"><span>'+r.n+' County</span><span>ADI '+r.a.toFixed(1)+' &rarr; '+r.b.toFixed(1)+'</span></div>'; }).join('')
+      : '';
+    var names = picks.filter(function(p){ return base[p.fips].tier > p.tier; }).map(function(p){
+      return base[p.fips].name + ' (Tier ' + p.tier + ')'; });
+    $('simAdded').textContent = names.length ? 'Added: ' + names.join(', ') : '';
+    $('simUndo').disabled = picks.length===0; $('simReset').disabled = picks.length===0;
+    drawMap();
+  }
+  function msg(t){ $('simMsg').textContent = t; }
+  function setPreview(fips){
+    var tier = +$('simType').value;
+    if (fips && base[fips] && base[fips].tier > tier){ if(prev && prev.fips===fips && prev.tier===tier) return; prev = { fips:fips, tier:tier }; }
+    else if (fips && base[fips]){ if(prev===null) { msg(base[fips].name+' County already has Tier '+base[fips].tier+' care or better.'); return; } prev = null; msg(base[fips].name+' County already has Tier '+base[fips].tier+' care or better.'); }
+    else { if(prev===null) return; prev = null; }
+    build(); render();
+    if (prev) msg('Preview: a Tier '+tier+' provider in '+base[prev.fips].name+' County. Click to place it.');
+  }
+  function add(){
+    var fips = $('simCounty').value; if(!fips){ msg('Choose a county first.'); return; }
+    if(prev){ prev=null; build(); }
+    var tier = +$('simType').value, cur = sim[fips];
+    if (cur.tier <= tier){ msg(cur.name+' County already has Tier '+cur.tier+' care or better. Try a higher level of care.'); return; }
+    prev = null;
+    picks.push({ fips:fips, tier:tier });
+    build(); render();
+    msg('Added a Tier '+tier+' provider in '+cur.name+' County.');
+  }
+  window.initSim = function(){
+    if (inited || !countyData || !Object.keys(countyData).length) return;
+    inited = true;
+    base = clone(countyData); computeNearest(base); computeADI(base, ADI_WEIGHTS);
+    var r0 = rawADI(base), vals = Object.keys(r0).map(function(k){ return r0[k]; });
+    RANGE = { mn: Math.min.apply(null, vals), mx: Math.max.apply(null, vals) };
+    sim = clone(base);
+    var sel = $('simCounty');
+    Object.keys(base).sort(function(a,b){ return base[a].name.localeCompare(base[b].name); }).forEach(function(k){
+      var o = document.createElement('option'); o.value = k; o.textContent = base[k].name + ' County (Tier ' + base[k].tier + ')'; sel.appendChild(o);
+    });
+    $('simAdd').addEventListener('click', add);
+    var tb=$('simTiers');
+    Array.prototype.forEach.call(tb.children,function(b){
+      b.addEventListener('click', function(){
+        var t=+b.dataset.t; $('simType').value=String(t); Array.prototype.forEach.call(tb.children,function(x){ x.classList.toggle('on', x===b); });
+        $('simType').dispatchEvent(new Event('change'));
+        msg('Tier '+t+' selected. Move over the map to preview, click to place.');
+      });
+    });
+    Array.prototype.forEach.call(tb.children,function(b){ b.firstChild.style.background=TIERS[+b.dataset.t].color; });
+    $('simType').addEventListener('change', function(){ if(prev){ var f=prev.fips; prev=null; setPreview(f); } });
+    $('simUndo').addEventListener('click', function(){ prev=null; picks.pop(); build(); render(); msg('Undid the last provider.'); });
+    $('simReset').addEventListener('click', function(){ prev=null; picks=[]; build(); render(); msg('Reset to the current data.'); });
+    d3.json('https://cdn.jsdelivr.net/npm/vega-datasets@2.8.0/data/us-10m.json').then(function(us){
+      var wa = topojson.feature(us, us.objects.counties).features.filter(function(f){ return Math.floor(+f.id/1000)===53; });
+      var waState = topojson.feature(us, us.objects.states).features.find(function(f){ return +f.id===53; });
+      var W=760,H=470, proj=d3.geoMercator().fitSize([W,H], waState), path=d3.geoPath(proj);
+      svg = d3.select('#simMap').append('svg').attr('viewBox','0 0 '+W+' '+H);
+      svg.selectAll('path.sim-county').data(wa).join('path').attr('class','sim-county').attr('d', path)
+        .on('pointerenter pointermove', function(e,d){ if(e.pointerType==='touch') return; sel.value = String(+d.id); setPreview(String(+d.id)); })
+        .on('pointerdown', function(e,d){ if(e.pointerType==='touch'){ var f=String(+d.id); if(prev && prev.fips===f){ sel.value=f; add(); } else { sel.value=f; setPreview(f); } } })
+        .on('click', function(e,d){ if(e.pointerType==='touch' || !base[+d.id]) return; sel.value = String(+d.id); add(); });
+      svg.on('pointerleave', function(){ setPreview(null); });
+      render();
+    }).catch(function(e){ console.error('Simulator map failed', e); });
+    render();
+  };
+})();
+</script>
+<style id="type-unify">
+/* one typeface (Inter): consistent body, bold headings */
+body, body *:not(svg):not(svg *){ font-family:'Inter',sans-serif; }
+.finder-title,.radius-title,.ft-label,.tierdefs-head h2,.sim-title,.changelog-title,.sim-ripple h3,.chat-badge,.tiername,.info-county,.sim-stat-label,.info-row-label{ font-weight:700 !important; font-style:normal; }
+.finder-title,.radius-title,.tierdefs-head h2,.sim-title,.changelog-title{ color:#fff; letter-spacing:-.01em; }
+.eyebrow,.tiernum,.hero-kicker,.chat-badge,.ft-count,.sim-ripple h3{ text-transform:none !important; letter-spacing:.01em !important; font-size:12px !important; font-weight:700 !important; }
+.chat-sub,.radius-sub,.finder-sub,.info-empty,.sim-sub,.sim-msg,.changelog-sub,.tierdef,.tiermeans,.tierwhere,.legend-item,.radius-summary,.radius-origin,.findings-note,.sim-note,.foot-line,.chat-disc,.update-inner,.stat-label,.f-text{ font-size:14px !important; line-height:1.6; font-weight:400; letter-spacing:0 !important; }
+.findings-note,.sim-note,.foot-line,.chat-disc{ font-size:12.5px !important; }
+body em{ font-style:normal; }
+</style>
 </body>
 </html>
