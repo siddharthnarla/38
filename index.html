@@ -616,6 +616,9 @@
     .sim-row span:last-child{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; color:var(--bone-dim); font-size:13px; }
     .sim-added{ font-size:13px; color:var(--bone-dim); margin:0 0 14px; line-height:1.7; }
     .sim-note{ font-size:12px; color:var(--bone-faint); margin-top:22px; max-width:70ch; line-height:1.6; }
+    .sim-mode{ display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:13px; color:var(--bone-faint); }
+    .sim-mode button{ background:#111; border:1px solid var(--rule); color:var(--bone-dim); padding:5px 12px; border-radius:4px; cursor:pointer; font-size:13px; }
+    .sim-mode button.on{ border-color:#fff; color:#fff; }
     .sim-tiers{ display:flex; gap:8px; flex-wrap:wrap; width:100%; }
     .sim-tier{ display:flex; align-items:center; gap:10px; padding:10px 14px; background:#111; border:1px solid var(--rule); border-radius:4px; color:var(--bone-dim); cursor:pointer; text-align:left; font-size:13px; line-height:1.3; }
     .sim-tier i{ width:12px; height:12px; border-radius:2px; flex-shrink:0; }
@@ -642,7 +645,8 @@
       <button class="sim-btn ghost" id="simUndo" disabled>Undo</button>
       <button class="sim-btn ghost" id="simReset" disabled>Reset</button>
     </div>
-    <div class="sim-msg" id="simMsg">Sandbox: pick a tier above, then move over the map to preview the change. Click a county to place it. On a phone, tap once to preview and again to place.</div>
+    <div class="sim-mode" id="simMode"><span>Color map by</span><button type="button" class="on" data-m="adi">Access score</button><button type="button" data-m="tier">Care tier</button></div>
+    <div class="sim-msg" id="simMsg">Sandbox: pick a tier above, then move over the map. Nearby counties shift color as their access score improves. Click a county to place it. On a phone, tap once to preview and again to place.</div>
     <div class="sim-added" id="simAdded"></div>
     <div class="sim-grid">
       <div id="simMap"></div>
@@ -684,12 +688,13 @@ let ADI_WEIGHTS = { tier:40, dist_tier1:30, dist_tier2:15, single_provider:10, i
 let DATA_META = {};
 
 /* ── ADI computed live from the loaded dataset ──────────────────────────── */
+function effTier(d){ for(let t=1;t<=5;t++){ const v=d.nt[t]; if(v && v.d<=60) return Math.min(t,d.tier); } return d.tier; } /* best tier of care within 60 miles */
 function computeADI(data, weights){
   const maxPop = Math.max(...Object.values(data).map(d => d.pop));
   const raw = {};
   for (const fips in data){
     const d = data[fips];
-    const tierN  = (d.tier - 1) / 5;
+    const tierN  = (effTier(d) - 1) / 5;
     const dT1    = Math.min((d.nt['1'] ? d.nt['1'].d : 350) / 350, 1);
     const dT2    = Math.min((d.nt['2'] ? d.nt['2'].d : 350) / 350, 1);
     const single = d.single ? 1 : 0;
@@ -1231,7 +1236,7 @@ radius.addEventListener("input", applyRadius);
       var d = data[k];
       var dT1 = Math.min((d.nt['1'] ? d.nt['1'].d : 350)/350, 1), dT2 = Math.min((d.nt['2'] ? d.nt['2'].d : 350)/350, 1);
       var popInv = 1 - Math.log(d.pop+1)/Math.log(maxPop+1);
-      raw[k] = ((d.tier-1)/5)*w.tier + dT1*w.dist_tier1 + dT2*w.dist_tier2 + (d.single?1:0)*w.single_provider + popInv*w.inverse_population;
+      raw[k] = ((effTier(d)-1)/5)*w.tier + dT1*w.dist_tier1 + dT2*w.dist_tier2 + (d.single?1:0)*w.single_provider + popInv*w.inverse_population;
     });
     return raw;
   }
@@ -1242,7 +1247,7 @@ radius.addEventListener("input", applyRadius);
       data[k].adi = Math.round(Math.max(0, Math.min(100, v))*10)/10;
     });
   }
-  var prev = null; /* sandbox preview: {fips,tier} */
+  var prev = null, colorMode = 'adi'; /* sandbox preview: {fips,tier} */
   function build(){
     sim = clone(base);
     picks.concat(prev ? [prev] : []).forEach(function(p){
@@ -1256,7 +1261,7 @@ radius.addEventListener("input", applyRadius);
     var addedSet = {}; picks.forEach(function(p){ if(base[p.fips] && base[p.fips].tier > p.tier) addedSet[p.fips]=1; });
     var pv = prev && base[prev.fips] && base[prev.fips].tier > prev.tier ? prev.fips : null;
     svg.selectAll('path.sim-county')
-      .attr('fill', function(d){ var cd=sim[+d.id]; return cd ? TIERS[cd.tier].color : '#222'; })
+      .attr('fill', function(d){ var cd=sim[+d.id]; return cd ? (colorMode==='adi' ? adiColor(cd.adi) : TIERS[cd.tier].color) : '#222'; })
       .attr('stroke', function(d){ return (addedSet[+d.id] || +d.id===+pv) ? '#FFFFFF' : '#0D0D0D'; })
       .attr('stroke-width', function(d){ return (addedSet[+d.id] || +d.id===+pv) ? 2.4 : 1; })
       .attr('stroke-dasharray', function(d){ return (pv && +d.id===+pv && !addedSet[+d.id]) ? '5 3' : null; });
@@ -1320,6 +1325,8 @@ radius.addEventListener("input", applyRadius);
       var o = document.createElement('option'); o.value = k; o.textContent = base[k].name + ' County (Tier ' + base[k].tier + ')'; sel.appendChild(o);
     });
     $('simAdd').addEventListener('click', add);
+    Array.prototype.forEach.call($('simMode').querySelectorAll('button'),function(b){ b.addEventListener('click',function(){
+      colorMode=b.dataset.m; Array.prototype.forEach.call($('simMode').querySelectorAll('button'),function(x){ x.classList.toggle('on',x===b); }); drawMap(); }); });
     var tb=$('simTiers');
     Array.prototype.forEach.call(tb.children,function(b){
       b.addEventListener('click', function(){
