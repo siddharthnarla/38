@@ -513,7 +513,8 @@
           <span>Access Deprivation Index</span>
           
         </button>
-        <p class="adi-desc">Access Deprivation Index 0–100: weighted by tier, distance to specialist care, population, and provider fragility. Higher = greater deprivation.</p>
+        <div class="score-mode" data-score-mode><span>Score counts</span><button type="button" class="on" data-sm="reach">Reachable care (within 60 mi)</button><button type="button" data-sm="local">Local care only</button></div>
+        <p class="adi-desc">Access Deprivation Index 0–100: weighted by the best tier of care available (within 60 miles, or only inside the county), distance to specialist care, population, and provider fragility. Higher = greater deprivation.</p>
       </div>
     <div class="legend">
       <div class="legend-item"><span class="legend-swatch" style="background:#2F6B4F;"></span>Tier 1 · Formal IBD Center</div>
@@ -645,6 +646,7 @@
       <button class="sim-btn ghost" id="simUndo" disabled>Undo</button>
       <button class="sim-btn ghost" id="simReset" disabled>Reset</button>
     </div>
+    <div class="score-mode" data-score-mode style="margin-bottom:8px"><span>Score counts</span><button type="button" class="on" data-sm="reach">Reachable care (within 60 mi)</button><button type="button" data-sm="local">Local care only</button></div>
     <div class="sim-mode" id="simMode"><span>Color map by</span><button type="button" class="on" data-m="adi">Access score</button><button type="button" data-m="tier">Care tier</button></div>
     <div class="sim-msg" id="simMsg">Sandbox: pick a tier above, then move over the map. Nearby counties shift color as their access score improves. Click a county to place it. On a phone, tap once to preview and again to place.</div>
     <div class="sim-added" id="simAdded"></div>
@@ -688,13 +690,15 @@ let ADI_WEIGHTS = { tier:40, dist_tier1:30, dist_tier2:15, single_provider:10, i
 let DATA_META = {};
 
 /* ── ADI computed live from the loaded dataset ──────────────────────────── */
+let scoreMode = 'reach'; /* 'reach' = best care within 60 mi, 'local' = own county only */
+function tierForScore(d){ return scoreMode==='local' ? d.tier : effTier(d); }
 function effTier(d){ for(let t=1;t<=5;t++){ const v=d.nt[t]; if(v && v.d<=60) return Math.min(t,d.tier); } return d.tier; } /* best tier of care within 60 miles */
 function computeADI(data, weights){
   const maxPop = Math.max(...Object.values(data).map(d => d.pop));
   const raw = {};
   for (const fips in data){
     const d = data[fips];
-    const tierN  = (effTier(d) - 1) / 5;
+    const tierN  = (tierForScore(d) - 1) / 5;
     const dT1    = Math.min((d.nt['1'] ? d.nt['1'].d : 350) / 350, 1);
     const dT2    = Math.min((d.nt['2'] ? d.nt['2'].d : 350) / 350, 1);
     const single = d.single ? 1 : 0;
@@ -762,7 +766,9 @@ const ibd = d => Math.round(d.pop*0.008);
 let mapSvg = null;
 
 const info = document.getElementById("info");
+let lastFips = null;
 function showCounty(d, fips){
+  lastFips = fips;
   const t = TIERS[d.tier];
   info.innerHTML = `
     <div class="info-county">${d.name} County</div>
@@ -1236,7 +1242,7 @@ radius.addEventListener("input", applyRadius);
       var d = data[k];
       var dT1 = Math.min((d.nt['1'] ? d.nt['1'].d : 350)/350, 1), dT2 = Math.min((d.nt['2'] ? d.nt['2'].d : 350)/350, 1);
       var popInv = 1 - Math.log(d.pop+1)/Math.log(maxPop+1);
-      raw[k] = ((effTier(d)-1)/5)*w.tier + dT1*w.dist_tier1 + dT2*w.dist_tier2 + (d.single?1:0)*w.single_provider + popInv*w.inverse_population;
+      raw[k] = ((tierForScore(d)-1)/5)*w.tier + dT1*w.dist_tier1 + dT2*w.dist_tier2 + (d.single?1:0)*w.single_provider + popInv*w.inverse_population;
     });
     return raw;
   }
@@ -1313,6 +1319,13 @@ radius.addEventListener("input", applyRadius);
     build(); render();
     msg('Added a Tier '+tier+' provider in '+cur.name+' County.');
   }
+  window.simRescore = function(){
+    if(!inited) return;
+    base = clone(countyData); computeNearest(base); computeADI(base, ADI_WEIGHTS);
+    var r0 = rawADI(base), vals = Object.keys(r0).map(function(k){ return r0[k]; });
+    RANGE = { mn: Math.min.apply(null, vals), mx: Math.max.apply(null, vals) };
+    prev = null; build(); render();
+  };
   window.initSim = function(){
     if (inited || !countyData || !Object.keys(countyData).length) return;
     inited = true;
@@ -1355,7 +1368,28 @@ radius.addEventListener("input", applyRadius);
   };
 })();
 </script>
+<script>
+/* Score mode toggle (reachable vs local care) */
+(function(){
+  function setMode(m){
+    if(m===scoreMode) return; scoreMode=m;
+    document.querySelectorAll('[data-score-mode] button').forEach(function(b){ b.classList.toggle('on', b.dataset.sm===m); });
+    if(typeof countyData!=='undefined' && countyData && Object.keys(countyData).length){
+      computeADI(countyData, ADI_WEIGHTS);
+      if(typeof mapSvg!=='undefined' && mapSvg){
+        mapSvg.selectAll('path.county').attr('fill', function(d){ var cd=countyData[+d.id]; if(!cd) return '#161616'; return adiMode ? adiColor(cd.adi) : TIERS[cd.tier].color; });
+      }
+      if(lastFips && countyData[lastFips]) showCounty(countyData[lastFips], lastFips);
+      if(window.simRescore) window.simRescore();
+    }
+  }
+  document.querySelectorAll('[data-score-mode] button').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.dataset.sm); }); });
+})();
+</script>
 <style id="type-unify">
+.score-mode{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:10px 0; font-size:13px; color:var(--bone-faint); }
+.score-mode button{ background:#111; border:1px solid var(--rule); color:var(--bone-dim); padding:5px 12px; border-radius:4px; cursor:pointer; font-size:13px; }
+.score-mode button.on{ border-color:#fff; color:#fff; }
 /* one typeface (Inter): consistent body, bold headings */
 body, body *:not(svg):not(svg *){ font-family:'Inter',sans-serif; }
 .finder-title,.radius-title,.ft-label,.tierdefs-head h2,.sim-title,.changelog-title,.sim-ripple h3,.chat-badge,.tiername,.info-county,.sim-stat-label,.info-row-label{ font-weight:700 !important; font-style:normal; }
