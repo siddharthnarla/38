@@ -1,9 +1,11 @@
 {
   "meta": {
     "version": "1.0",
-    "last_verified": "2026-12-28",
+    "last_verified": "2026-08-09",
     "source": "The 38 Initiative — county-by-county web verification",
-    "note": "Tiers are manually verified against hospital IBD programs, physician records, and specialty directories. NPI registry is used only as a change trip-wire, not a source of truth."
+    "note": "Tiers are manually verified against hospital IBD programs, physician records, and specialty directories. NPI registry is used only as a change trip-wire, not a source of truth.",
+    "spot_checked": "2026-12-28 (single-provider counties and Adams reviewed)",
+    "adi_method": "Tier component uses the best tier of care available within 60 miles (own county included)."
   },
   "adi_weights": {
     "tier": 40,
@@ -50,7 +52,7 @@
           "t": "Moses Lake"
         }
       },
-      "adi": 80.4
+      "adi": 48.6
     },
     "53003": {
       "name": "Asotin",
@@ -206,7 +208,7 @@
           "t": "Port Angeles"
         }
       },
-      "adi": 51.0
+      "adi": 19.1
     },
     "53011": {
       "name": "Clark",
@@ -284,7 +286,7 @@
           "t": "Clarkston"
         }
       },
-      "adi": 91.2
+      "adi": 59.4
     },
     "53015": {
       "name": "Cowlitz",
@@ -323,7 +325,7 @@
           "t": "Centralia"
         }
       },
-      "adi": 44.0
+      "adi": 22.8
     },
     "53017": {
       "name": "Douglas",
@@ -362,7 +364,7 @@
           "t": "Moses Lake"
         }
       },
-      "adi": 69.2
+      "adi": 48.0
     },
     "53019": {
       "name": "Ferry",
@@ -401,7 +403,7 @@
           "t": "Colville"
         }
       },
-      "adi": 82.4
+      "adi": 71.8
     },
     "53021": {
       "name": "Franklin",
@@ -440,7 +442,7 @@
           "t": "Pasco"
         }
       },
-      "adi": 71.0
+      "adi": 49.8
     },
     "53023": {
       "name": "Garfield",
@@ -479,7 +481,7 @@
           "t": "Clarkston"
         }
       },
-      "adi": 94.0
+      "adi": 72.8
     },
     "53025": {
       "name": "Grant",
@@ -518,7 +520,7 @@
           "t": "Moses Lake"
         }
       },
-      "adi": 66.9
+      "adi": 56.3
     },
     "53027": {
       "name": "Grays Harbor",
@@ -596,7 +598,7 @@
           "t": "Oak Harbor"
         }
       },
-      "adi": 47.4
+      "adi": 4.9
     },
     "53031": {
       "name": "Jefferson",
@@ -635,7 +637,7 @@
           "t": "Oak Harbor"
         }
       },
-      "adi": 58.1
+      "adi": 5.0
     },
     "53033": {
       "name": "King",
@@ -713,7 +715,7 @@
           "t": "Shelton"
         }
       },
-      "adi": 34.7
+      "adi": 2.9
     },
     "53037": {
       "name": "Kittitas",
@@ -791,7 +793,7 @@
           "t": "Pasco"
         }
       },
-      "adi": 73.3
+      "adi": 52.1
     },
     "53041": {
       "name": "Lewis",
@@ -830,7 +832,7 @@
           "t": "Centralia"
         }
       },
-      "adi": 52.8
+      "adi": 42.2
     },
     "53043": {
       "name": "Lincoln",
@@ -869,7 +871,7 @@
           "t": "Colville"
         }
       },
-      "adi": 85.8
+      "adi": 54.0
     },
     "53045": {
       "name": "Mason",
@@ -908,7 +910,7 @@
           "t": "Shelton"
         }
       },
-      "adi": 51.1
+      "adi": 8.7
     },
     "53047": {
       "name": "Okanogan",
@@ -986,7 +988,7 @@
           "t": "Aberdeen"
         }
       },
-      "adi": 67.8
+      "adi": 46.6
     },
     "53051": {
       "name": "Pend Oreille",
@@ -1025,7 +1027,7 @@
           "t": "Colville"
         }
       },
-      "adi": 94.2
+      "adi": 62.4
     },
     "53053": {
       "name": "Pierce",
@@ -1064,7 +1066,7 @@
           "t": "Olympia"
         }
       },
-      "adi": 36.5
+      "adi": 4.7
     },
     "53055": {
       "name": "San Juan",
@@ -1103,7 +1105,7 @@
           "t": "Friday Harbor"
         }
       },
-      "adi": 51.2
+      "adi": 19.4
     },
     "53057": {
       "name": "Skagit",
@@ -1142,7 +1144,7 @@
           "t": "Oak Harbor"
         }
       },
-      "adi": 15.1
+      "adi": 4.5
     },
     "53059": {
       "name": "Skamania",
@@ -1181,7 +1183,7 @@
           "t": "Centralia"
         }
       },
-      "adi": 69.6
+      "adi": 27.2
     },
     "53061": {
       "name": "Snohomish",
@@ -1220,7 +1222,7 @@
           "t": "Oak Harbor"
         }
       },
-      "adi": 33.8
+      "adi": 2.0
     },
     "53063": {
       "name": "Spokane",
@@ -1337,7 +1339,7 @@
           "t": "Olympia"
         }
       },
-      "adi": 51.0
+      "adi": 8.6
     },
     "53069": {
       "name": "Wahkiakum",
@@ -1376,7 +1378,7 @@
           "t": "Centralia"
         }
       },
-      "adi": 68.0
+      "adi": 25.6
     },
     "53071": {
       "name": "Walla Walla",
@@ -1415,7 +1417,7 @@
           "t": "Pasco"
         }
       },
-      "adi": 66.9
+      "adi": 56.3
     },
     "53073": {
       "name": "Whatcom",
@@ -1493,7 +1495,7 @@
           "t": "Colfax"
         }
       },
-      "adi": 95.8
+      "adi": 74.6
     },
     "53077": {
       "name": "Yakima",
