@@ -508,13 +508,13 @@
       <div id="radSummary" class="radius-summary"></div>
     </div>
       <div class="adi-bar">
-        <button class="adi-toggle" id="adiToggle" aria-pressed="false">
+        <button class="adi-toggle" id="adiToggle" aria-pressed="false" hidden>
           <span class="adi-pip"></span>
           <span>Access Deprivation Index</span>
           
         </button>
-        <div class="score-mode" data-score-mode><span>Score counts</span><button type="button" class="on" data-sm="reach">Reachable care (within 60 mi)</button><button type="button" data-sm="local">Local care only</button></div>
-        <p class="adi-desc">Access Deprivation Index 0–100: weighted by the best tier of care available (within 60 miles, or only inside the county), distance to specialist care, population, and provider fragility. Higher = greater deprivation.</p>
+        <div class="score-mode" id="viewMain"><span>Color map by</span><button type="button" class="on" data-v="tier">Care tier</button><button type="button" data-v="adi">Reachable care (within 60 mi)</button></div>
+        <p class="adi-desc">Care tier colors each county by the care inside it. Reachable care colors it by an Access Deprivation Index (0–100, higher = less access) that counts the best care within 60 miles, distance to specialist centers, population, and single-provider risk.</p>
       </div>
     <div class="legend">
       <div class="legend-item"><span class="legend-swatch" style="background:#2F6B4F;"></span>Tier 1 · Formal IBD Center</div>
@@ -646,8 +646,8 @@
       <button class="sim-btn ghost" id="simUndo" disabled>Undo</button>
       <button class="sim-btn ghost" id="simReset" disabled>Reset</button>
     </div>
-    <div class="score-mode" data-score-mode style="margin-bottom:8px"><span>Score counts</span><button type="button" class="on" data-sm="reach">Reachable care (within 60 mi)</button><button type="button" data-sm="local">Local care only</button></div>
-    <div class="sim-mode" id="simMode"><span>Color map by</span><button type="button" class="on" data-m="adi">Access score</button><button type="button" data-m="tier">Care tier</button></div>
+    <div class="score-mode" id="viewSim"><span>Color map by</span><button type="button" data-v="tier">Care tier</button><button type="button" class="on" data-v="adi">Reachable care (within 60 mi)</button></div>
+    <div class="sim-mode" hidden id="simMode"><span>Color map by</span><button type="button" class="on" data-m="adi">Access score</button><button type="button" data-m="tier">Care tier</button></div>
     <div class="sim-msg" id="simMsg">Sandbox: pick a tier above, then move over the map. Nearby counties shift color as their access score improves. Click a county to place it. On a phone, tap once to preview and again to place.</div>
     <div class="sim-added" id="simAdded"></div>
     <div class="sim-grid">
@@ -1369,24 +1369,21 @@ radius.addEventListener("input", applyRadius);
 })();
 </script>
 <script>
-/* Score mode toggle (reachable vs local care) */
+/* Color-map view switch (care tier vs reachable care) */
 (function(){
-  function setMode(m){
-    if(m===scoreMode) return; scoreMode=m;
-    document.querySelectorAll('[data-score-mode] button').forEach(function(b){ b.classList.toggle('on', b.dataset.sm===m); });
-    if(typeof countyData!=='undefined' && countyData && Object.keys(countyData).length){
-      computeADI(countyData, ADI_WEIGHTS);
-      if(typeof mapSvg!=='undefined' && mapSvg){
-        mapSvg.selectAll('path.county').attr('fill', function(d){ var cd=countyData[+d.id]; if(!cd) return '#161616'; return adiMode ? adiColor(cd.adi) : TIERS[cd.tier].color; });
-      }
-      if(lastFips && countyData[lastFips]) showCounty(countyData[lastFips], lastFips);
-      if(window.simRescore) window.simRescore();
-    }
+  function wire(id, apply){
+    var box=document.getElementById(id); if(!box) return;
+    box.querySelectorAll('button').forEach(function(b){ b.addEventListener('click', function(){
+      box.querySelectorAll('button').forEach(function(x){ x.classList.toggle('on', x===b); });
+      apply(b.dataset.v);
+    }); });
   }
-  document.querySelectorAll('[data-score-mode] button').forEach(function(b){ b.addEventListener('click', function(){ setMode(b.dataset.sm); }); });
+  wire('viewMain', function(v){ var t=document.getElementById('adiToggle'); if(t && (v==='adi')!==adiMode) t.click(); if(v==='tier'){ var r=document.getElementById('radius'); if(r) r.dispatchEvent(new Event('input')); } });
+  wire('viewSim', function(v){ var b=document.querySelector('#simMode [data-m='+v+']'); if(b) b.click(); });
 })();
 </script>
 <style id="type-unify">
+[hidden]{ display:none !important; }
 .score-mode{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:10px 0; font-size:13px; color:var(--bone-faint); }
 .score-mode button{ background:#111; border:1px solid var(--rule); color:var(--bone-dim); padding:5px 12px; border-radius:4px; cursor:pointer; font-size:13px; }
 .score-mode button.on{ border-color:#fff; color:#fff; }
