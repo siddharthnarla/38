@@ -646,7 +646,7 @@
       <button class="sim-btn ghost" id="simUndo" disabled>Undo</button>
       <button class="sim-btn ghost" id="simReset" disabled>Reset</button>
     </div>
-    <div class="score-mode" id="viewSim"><span>Color map by</span><button type="button" data-v="tier">Care tier</button><button type="button" class="on" data-v="adi">Reachable care (within 60 mi)</button></div>
+    <div class="sim-key"><b>Map shows reachable care (within 60 mi).</b> Each county is shaded by how easy it is to reach IBD care: <span class="sim-scale"><span>easy</span><i class="sim-grad"></i><span>hard</span></span></div>
     <div class="sim-mode" hidden id="simMode"><span>Color map by</span><button type="button" class="on" data-m="adi">Access score</button><button type="button" data-m="tier">Care tier</button></div>
     <div class="sim-msg" id="simMsg">Sandbox: pick a tier above, then move over the map. Nearby counties shift color as their access score improves. Click a county to place it. On a phone, tap once to preview and again to place.</div>
     <div class="sim-added" id="simAdded"></div>
@@ -1379,10 +1379,13 @@ radius.addEventListener("input", applyRadius);
     }); });
   }
   wire('viewMain', function(v){ var t=document.getElementById('adiToggle'); if(t && (v==='adi')!==adiMode) t.click(); if(v==='tier'){ var r=document.getElementById('radius'); if(r) r.dispatchEvent(new Event('input')); } });
-  wire('viewSim', function(v){ var b=document.querySelector('#simMode [data-m='+v+']'); if(b) b.click(); });
 })();
 </script>
 <style id="type-unify">
+.sim-key{ font-size:13px; color:var(--bone-dim); margin:0 0 10px; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.sim-key b{ color:#fff; }
+.sim-scale{ display:inline-flex; align-items:center; gap:6px; }
+.sim-grad{ display:inline-block; width:90px; height:8px; border-radius:2px; background:linear-gradient(90deg,rgb(47,107,79),rgb(217,184,74),rgb(180,68,63)); }
 [hidden]{ display:none !important; }
 .score-mode{ display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:10px 0; font-size:13px; color:var(--bone-faint); }
 .score-mode button{ background:#111; border:1px solid var(--rule); color:var(--bone-dim); padding:5px 12px; border-radius:4px; cursor:pointer; font-size:13px; }
