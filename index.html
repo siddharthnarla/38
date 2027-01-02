@@ -431,6 +431,14 @@
 </section>
 
 <div class="postbrand">
+<nav class="tabbar" id="tabbar" role="tablist" aria-label="Sections">
+  <button type="button" role="tab" data-tab="overview" class="on">Overview</button>
+  <button type="button" role="tab" data-tab="map">Map</button>
+  <button type="button" role="tab" data-tab="simulator">Simulator</button>
+  <button type="button" role="tab" data-tab="chat">Ask the data</button>
+  <button type="button" role="tab" data-tab="method">Method and updates</button>
+</nav>
+<div class="tabpanel" id="tab-overview" role="tabpanel">
 <header>
   <div class="wrap">
     <p class="hero-kicker reveal">Inflammatory bowel disease specialist access &middot; Washington State</p>
@@ -455,6 +463,13 @@
       </div>
     </div>
 
+
+    <div class="story reveal">
+      <div class="story-step"><i>1</i><div>The federal NPI registry lists <strong>17</strong> Washington counties with no gastroenterologist.</div></div>
+      <div class="story-step"><i>2</i><div>Checking every county by hand, only <strong>12</strong> truly have none. Five were misclassified.</div></div>
+      <div class="story-step"><i>3</i><div>Those 12 counties hold about <strong>1,640</strong> people with IBD, and every appointment means leaving the county.</div></div>
+      <div class="story-cta"><button type="button" class="cta" data-goto="map">Explore the map</button><button type="button" class="cta" data-goto="simulator">Try the simulator</button><a class="cta ghost" href="38-initiative-brief.pdf" target="_blank" rel="noopener">Read the brief</a></div>
+    </div>
     <div class="stats-bar reveal">
       <div class="stat"><span class="stat-num">12</span><span class="stat-label">Counties with no gastroenterologist</span></div>
       <div class="stat"><span class="stat-num">204,439</span><span class="stat-label">Residents living in those counties</span></div>
@@ -463,7 +478,8 @@
     </div>
   </div>
 </header>
-
+</div>
+<div class="tabpanel" id="tab-map" role="tabpanel" hidden>
 <div class="finder">
   <div class="finder-box">
     <div class="finder-title">Find IBD care in your county</div>
@@ -474,20 +490,6 @@
       </select>
     </div>
     <div id="finderResult"></div>
-  <div class="chat-wrap" id="chatWrap">
-    <div class="chat-header">
-      <span class="chat-badge">Access Assistant</span>
-      <span class="chat-sub">Explore the audit data &middot; ask about any county, tier, or finding</span>
-    </div>
-    <div class="chat-log" id="chatLog">
-      <div class="chat-msg bot">Ask me anything about the audit data — county tiers, access deprivation scores, distances, the NPI correction, or how counties compare. Try: <em>"Which counties are one retirement away from becoming a desert?"</em> or <em>"How many people live in the five counties the NPI wrongly called empty?"</em></div>
-    </div>
-    <div class="chat-input-row">
-      <input type="text" id="chatInput" placeholder="Ask about a county, tier, finding, or the NPI correction…" autocomplete="off">
-      <button id="chatSend">Ask</button>
-    </div>
-    <p class="chat-disc">Access information only. Not medical advice. Consult your care team for health decisions.</p>
-  </div>
 
   </div>
 </div>
@@ -531,8 +533,110 @@
     <div class="info-empty">Tap any county on the map — or use the finder above — to see its IBD care level, nearest specialist, and estimated patients affected.</div>
   </div>
 </main>
+<section class="compare-section" id="compareBox">
+  <div class="wrap">
+    <h2 class="sim-title" style="font-size:22px">Compare two counties</h2>
+    <p class="sim-sub">Pick any two counties to see them side by side. Or select a county on the map and press Compare.</p>
+    <div class="cmp-pick"><select id="cmpA" aria-label="First county"><option value="">First county</option></select><span>vs</span><select id="cmpB" aria-label="Second county"><option value="">Second county</option></select></div>
+    <div class="cmp-grid" id="cmpGrid"><div class="cmp-empty">Choose two counties.</div></div>
+  </div>
+</section>
+
+</div>
+<div class="tabpanel" id="tab-simulator" role="tabpanel" hidden>
+<section class="sim-section reveal" id="simSection">
+  <style>
+    .sim-section{ padding:clamp(52px,7vw,80px) 0; border-top:1px solid var(--rule-soft); }
+    .sim-title{ font-family:'Inter',sans-serif; font-size:clamp(22px,3vw,32px); font-weight:700; color:#fff; margin:8px 0 6px; letter-spacing:-.02em; }
+    .sim-sub{ font-size:13.5px; color:var(--bone-faint); max-width:64ch; line-height:1.6; margin-bottom:22px; }
+    .sim-controls{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
+    .sim-controls select{ background:var(--panel); color:var(--bone); border:1px solid var(--rule); border-radius:3px; padding:11px 14px; font-family:'Inter',sans-serif; font-size:14px; min-width:210px; }
+    .sim-btn{ background:var(--bone); color:var(--ink); border:none; border-radius:3px; padding:11px 20px; font-family:'Inter',sans-serif; font-weight:600; font-size:14px; cursor:pointer; }
+    .sim-btn.ghost{ background:transparent; color:var(--bone-dim); border:1px solid var(--rule); font-weight:500; }
+    .sim-btn:disabled{ opacity:.4; cursor:default; }
+    .sim-msg{ min-height:20px; font-size:13.5px; color:var(--bone-dim); margin-bottom:14px; font-family:'Inter',sans-serif; }
+    .sim-grid{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:28px; align-items:start; }
+    #simMap svg{ width:100%; height:auto; display:block; }
+    #simMap path.sim-county{ cursor:pointer; stroke:#0D0D0D; stroke-width:1; transition:fill .15s; }
+    .sim-stat{ border-top:1px solid var(--rule-soft); padding:14px 0; }
+    .sim-stat:first-child{ border-top:none; padding-top:0; }
+    .sim-stat-label{ font-size:12.5px; color:var(--bone-faint); margin-bottom:4px; }
+    .sim-stat-vals{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; }
+    .sim-before{ font-size:15px; color:var(--bone-faint); }
+    .sim-arrow{ color:var(--bone-faint); font-size:13px; }
+    .sim-after{ font-size:24px; color:#fff; }
+    .sim-delta{ font-size:12.5px; }
+    .sim-delta.good{ color:#6FBF8B; }
+    .sim-delta.flat{ color:var(--bone-faint); }
+    .sim-ripple{ margin-top:26px; }
+    .sim-ripple h3{ font-size:13px; font-weight:600; color:var(--bone-dim); letter-spacing:.04em; text-transform:uppercase; margin-bottom:8px; font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; }
+    .sim-row{ display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid var(--rule-soft); font-size:14px; color:var(--bone); }
+    .sim-row span:last-child{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; color:var(--bone-dim); font-size:13px; }
+    .sim-added{ font-size:13px; color:var(--bone-dim); margin:0 0 14px; line-height:1.7; }
+    .sim-note{ font-size:12px; color:var(--bone-faint); margin-top:22px; max-width:70ch; line-height:1.6; }
+    .sim-mode{ display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:13px; color:var(--bone-faint); }
+    .sim-mode button{ background:#111; border:1px solid var(--rule); color:var(--bone-dim); padding:5px 12px; border-radius:4px; cursor:pointer; font-size:13px; }
+    .sim-mode button.on{ border-color:#fff; color:#fff; }
+    .sim-tiers{ display:flex; gap:8px; flex-wrap:wrap; width:100%; }
+    .sim-tier{ display:flex; align-items:center; gap:10px; padding:10px 14px; background:#111; border:1px solid var(--rule); border-radius:4px; color:var(--bone-dim); cursor:pointer; text-align:left; font-size:13px; line-height:1.3; }
+    .sim-tier i{ width:12px; height:12px; border-radius:2px; flex-shrink:0; }
+    .sim-tier b{ display:block; color:var(--bone); font-weight:700; }
+    .sim-tier:hover{ border-color:var(--bone-faint); }
+    .sim-tier.on{ border-color:#fff; background:#1b1b1b; box-shadow:0 0 0 1px #fff inset; }
+    @media (max-width:820px){ .sim-grid{ grid-template-columns:1fr; } }
+  </style>
+  <div class="wrap">
+    <p class="eyebrow section-eyebrow">Planning tool</p>
+    <h2 class="sim-title">Placement simulator</h2>
+    <p class="sim-sub">Choose a type of provider, move across the map, and watch the colors and numbers change live. Click to place one. Distances and access scores are recalculated from the same data as the map above, so you can compare where one new provider helps the most.</p>
+    <div class="sim-controls">
+      <select id="simCounty" aria-label="County" hidden><option value="">Choose a county&hellip;</option></select>
+      <div class="sim-tiers" id="simTiers" role="group" aria-label="Type of provider"><button type="button" class="sim-tier" data-t="1"><i style="background:#2F6F55"></i><span><b>Tier 1</b>IBD center</span></button><button type="button" class="sim-tier" data-t="2"><i style="background:#4FA070"></i><span><b>Tier 2</b>Fellowship-trained</span></button><button type="button" class="sim-tier" data-t="3"><i style="background:#8FBF5A"></i><span><b>Tier 3</b>IBD + infusion</span></button><button type="button" class="sim-tier" data-t="4"><i style="background:#D9B84A"></i><span><b>Tier 4</b>IBD-focused</span></button><button type="button" class="sim-tier on" data-t="5"><i style="background:#CF7A3C"></i><span><b>Tier 5</b>General GI</span></button></div>
+      <select id="simType" aria-label="Type of provider" hidden>
+        <option value="5">General gastroenterologist (Tier 5)</option>
+        <option value="4">IBD-focused gastroenterologist (Tier 4)</option>
+        <option value="3">IBD-focused gastroenterologist with infusion (Tier 3)</option>
+        <option value="2">Fellowship-trained IBD specialist (Tier 2)</option>
+        <option value="1">Formal multidisciplinary IBD center (Tier 1)</option>
+      </select>
+      <button class="sim-btn" id="simAdd" hidden>Add provider</button>
+      <button class="sim-btn ghost" id="simUndo" disabled>Undo</button>
+      <button class="sim-btn ghost" id="simReset" disabled>Reset</button>
+    </div>
+    <div class="sim-key"><b>Map shows reachable care (within 60 mi).</b> Each county is shaded by how easy it is to reach IBD care: <span class="sim-scale"><span>easy</span><i class="sim-grad"></i><span>hard</span></span></div>
+    <div class="sim-mode" hidden id="simMode"><span>Color map by</span><button type="button" class="on" data-m="adi">Access score</button><button type="button" data-m="tier">Care tier</button></div>
+    <div class="sim-msg" id="simMsg">Sandbox: pick a tier above, then move over the map. Nearby counties shift color as their access score improves. Click a county to place it. On a phone, tap once to preview and again to place.</div>
+    <div class="sim-added" id="simAdded"></div>
+    <div class="sim-grid">
+      <div id="simMap"></div>
+      <div id="simStats"></div>
+    </div>
+    <div class="sim-ripple" id="simRipple"></div>
+    <p class="sim-note">Illustrative only. Scores are measured on the same scale as the map today, so they can be compared before and after. Estimates use the same 0.8 percent prevalence rate and straight-line distances as the rest of the site. It assumes a new provider is supported well enough to stay, so it does not add the single-provider penalty that a lone physician would carry in the real data.</p>
+  </div>
+</section>
 
 
+</div>
+<div class="tabpanel" id="tab-chat" role="tabpanel" hidden>
+<div class="finder"><div class="finder-box">
+  <div class="chat-wrap" id="chatWrap">
+    <div class="chat-header">
+      <span class="chat-badge">Access Assistant</span>
+      <span class="chat-sub">Explore the audit data &middot; ask about any county, tier, or finding</span>
+    </div>
+    <div class="chat-log" id="chatLog">
+      <div class="chat-msg bot">Ask me anything about the audit data — county tiers, access deprivation scores, distances, the NPI correction, or how counties compare. Try: <em>"Which counties are one retirement away from becoming a desert?"</em> or <em>"How many people live in the five counties the NPI wrongly called empty?"</em></div>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="chatInput" placeholder="Ask about a county, tier, finding, or the NPI correction…" autocomplete="off">
+      <button id="chatSend">Ask</button>
+    </div>
+    <p class="chat-disc">Access information only. Not medical advice. Consult your care team for health decisions.</p>
+  </div>
+</div></div>
+</div>
+<div class="tabpanel" id="tab-method" role="tabpanel" hidden>
 <div class="tierdefs">
   <div class="tierdefs-head">
     <h2>What the tiers mean</h2>
@@ -587,78 +691,32 @@
 </div>
 
 
-<section class="sim-section reveal" id="simSection">
-  <style>
-    .sim-section{ padding:clamp(52px,7vw,80px) 0; border-top:1px solid var(--rule-soft); }
-    .sim-title{ font-family:'Inter',sans-serif; font-size:clamp(22px,3vw,32px); font-weight:700; color:#fff; margin:8px 0 6px; letter-spacing:-.02em; }
-    .sim-sub{ font-size:13.5px; color:var(--bone-faint); max-width:64ch; line-height:1.6; margin-bottom:22px; }
-    .sim-controls{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:10px; }
-    .sim-controls select{ background:var(--panel); color:var(--bone); border:1px solid var(--rule); border-radius:3px; padding:11px 14px; font-family:'Inter',sans-serif; font-size:14px; min-width:210px; }
-    .sim-btn{ background:var(--bone); color:var(--ink); border:none; border-radius:3px; padding:11px 20px; font-family:'Inter',sans-serif; font-weight:600; font-size:14px; cursor:pointer; }
-    .sim-btn.ghost{ background:transparent; color:var(--bone-dim); border:1px solid var(--rule); font-weight:500; }
-    .sim-btn:disabled{ opacity:.4; cursor:default; }
-    .sim-msg{ min-height:20px; font-size:13.5px; color:var(--bone-dim); margin-bottom:14px; font-family:'Inter',sans-serif; }
-    .sim-grid{ display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:28px; align-items:start; }
-    #simMap svg{ width:100%; height:auto; display:block; }
-    #simMap path.sim-county{ cursor:pointer; stroke:#0D0D0D; stroke-width:1; transition:fill .15s; }
-    .sim-stat{ border-top:1px solid var(--rule-soft); padding:14px 0; }
-    .sim-stat:first-child{ border-top:none; padding-top:0; }
-    .sim-stat-label{ font-size:12.5px; color:var(--bone-faint); margin-bottom:4px; }
-    .sim-stat-vals{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; }
-    .sim-before{ font-size:15px; color:var(--bone-faint); }
-    .sim-arrow{ color:var(--bone-faint); font-size:13px; }
-    .sim-after{ font-size:24px; color:#fff; }
-    .sim-delta{ font-size:12.5px; }
-    .sim-delta.good{ color:#6FBF8B; }
-    .sim-delta.flat{ color:var(--bone-faint); }
-    .sim-ripple{ margin-top:26px; }
-    .sim-ripple h3{ font-size:13px; font-weight:600; color:var(--bone-dim); letter-spacing:.04em; text-transform:uppercase; margin-bottom:8px; font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; }
-    .sim-row{ display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-top:1px solid var(--rule-soft); font-size:14px; color:var(--bone); }
-    .sim-row span:last-child{ font-family:'Inter',sans-serif;font-variant-numeric:tabular-nums; color:var(--bone-dim); font-size:13px; }
-    .sim-added{ font-size:13px; color:var(--bone-dim); margin:0 0 14px; line-height:1.7; }
-    .sim-note{ font-size:12px; color:var(--bone-faint); margin-top:22px; max-width:70ch; line-height:1.6; }
-    .sim-mode{ display:flex; align-items:center; gap:8px; margin-bottom:10px; font-size:13px; color:var(--bone-faint); }
-    .sim-mode button{ background:#111; border:1px solid var(--rule); color:var(--bone-dim); padding:5px 12px; border-radius:4px; cursor:pointer; font-size:13px; }
-    .sim-mode button.on{ border-color:#fff; color:#fff; }
-    .sim-tiers{ display:flex; gap:8px; flex-wrap:wrap; width:100%; }
-    .sim-tier{ display:flex; align-items:center; gap:10px; padding:10px 14px; background:#111; border:1px solid var(--rule); border-radius:4px; color:var(--bone-dim); cursor:pointer; text-align:left; font-size:13px; line-height:1.3; }
-    .sim-tier i{ width:12px; height:12px; border-radius:2px; flex-shrink:0; }
-    .sim-tier b{ display:block; color:var(--bone); font-weight:700; }
-    .sim-tier:hover{ border-color:var(--bone-faint); }
-    .sim-tier.on{ border-color:#fff; background:#1b1b1b; box-shadow:0 0 0 1px #fff inset; }
-    @media (max-width:820px){ .sim-grid{ grid-template-columns:1fr; } }
-  </style>
+
+<section class="method-section" id="methodScore">
   <div class="wrap">
-    <p class="eyebrow section-eyebrow">Planning tool</p>
-    <h2 class="sim-title">Placement simulator</h2>
-    <p class="sim-sub">Choose a type of provider, move across the map, and watch the colors and numbers change live. Click to place one. Distances and access scores are recalculated from the same data as the map above, so you can compare where one new provider helps the most.</p>
-    <div class="sim-controls">
-      <select id="simCounty" aria-label="County" hidden><option value="">Choose a county&hellip;</option></select>
-      <div class="sim-tiers" id="simTiers" role="group" aria-label="Type of provider"><button type="button" class="sim-tier on" data-t="5"><i style="background:#CF7A3C"></i><span><b>Tier 5</b>General GI</span></button><button type="button" class="sim-tier" data-t="4"><i style="background:#D9B84A"></i><span><b>Tier 4</b>IBD-focused</span></button><button type="button" class="sim-tier" data-t="3"><i style="background:#8FBF5A"></i><span><b>Tier 3</b>IBD + infusion</span></button><button type="button" class="sim-tier" data-t="2"><i style="background:#4FA070"></i><span><b>Tier 2</b>Fellowship-trained</span></button><button type="button" class="sim-tier" data-t="1"><i style="background:#2F6F55"></i><span><b>Tier 1</b>IBD center</span></button></div>
-      <select id="simType" aria-label="Type of provider" hidden>
-        <option value="5">General gastroenterologist (Tier 5)</option>
-        <option value="4">IBD-focused gastroenterologist (Tier 4)</option>
-        <option value="3">IBD-focused gastroenterologist with infusion (Tier 3)</option>
-        <option value="2">Fellowship-trained IBD specialist (Tier 2)</option>
-        <option value="1">Formal multidisciplinary IBD center (Tier 1)</option>
-      </select>
-      <button class="sim-btn" id="simAdd" hidden>Add provider</button>
-      <button class="sim-btn ghost" id="simUndo" disabled>Undo</button>
-      <button class="sim-btn ghost" id="simReset" disabled>Reset</button>
-    </div>
-    <div class="sim-key"><b>Map shows reachable care (within 60 mi).</b> Each county is shaded by how easy it is to reach IBD care: <span class="sim-scale"><span>easy</span><i class="sim-grad"></i><span>hard</span></span></div>
-    <div class="sim-mode" hidden id="simMode"><span>Color map by</span><button type="button" class="on" data-m="adi">Access score</button><button type="button" data-m="tier">Care tier</button></div>
-    <div class="sim-msg" id="simMsg">Sandbox: pick a tier above, then move over the map. Nearby counties shift color as their access score improves. Click a county to place it. On a phone, tap once to preview and again to place.</div>
-    <div class="sim-added" id="simAdded"></div>
-    <div class="sim-grid">
-      <div id="simMap"></div>
-      <div id="simStats"></div>
-    </div>
-    <div class="sim-ripple" id="simRipple"></div>
-    <p class="sim-note">Illustrative only. Scores are measured on the same scale as the map today, so they can be compared before and after. Estimates use the same 0.8 percent prevalence rate and straight-line distances as the rest of the site. It assumes a new provider is supported well enough to stay, so it does not add the single-provider penalty that a lone physician would carry in the real data.</p>
+    <h2 class="sim-title" style="font-size:22px">How the score works</h2>
+    <p class="sim-sub">Each county gets an Access Deprivation Index from 0 to 100. Higher means harder to reach IBD care.</p>
+    <ul class="method-list">
+      <li><strong>Best care within 60 miles (40%).</strong> The best tier available inside the county or within 60 straight-line miles.</li>
+      <li><strong>Distance to an IBD center (30%).</strong> Miles to the nearest Tier 1 center.</li>
+      <li><strong>Distance to a fellowship specialist (15%).</strong> Miles to the nearest Tier 2 specialist.</li>
+      <li><strong>Single-provider risk (10%).</strong> Counties that depend on one gastroenterologist.</li>
+      <li><strong>Population (5%).</strong> Smaller counties score slightly higher.</li>
+    </ul>
+    <p class="sim-sub">We reran the scoring 10,000 times with randomly changed weights. Four counties (Asotin, Garfield, Whitman and Stevens) stayed among the ten most deprived in at least 97% of runs.</p>
   </div>
 </section>
-
+<section class="method-section" id="downloads">
+  <div class="wrap">
+    <h2 class="sim-title" style="font-size:22px">Download and correct</h2>
+    <div class="dl-row">
+      <a class="cta" href="38-initiative-brief.pdf" target="_blank" rel="noopener">Policy brief (PDF)</a>
+      <button type="button" class="cta" id="dlCsv">County data (CSV)</button>
+      <a class="cta ghost" href="counties.json" download>County data (JSON)</a>
+      <a class="cta ghost" id="corrLink" href="#" hidden>Report a correction</a>
+    </div>
+  </div>
+</section>
 <section class="changelog-section reveal">
   <div class="wrap">
     <div class="changelog-head">
@@ -675,6 +733,8 @@
   </div>
 </section>
 
+
+</div>
 <footer>
   <p class="foot-mission"><strong>Our mission.</strong> To give Washington&rsquo;s health officials the first verified, county-by-county picture of IBD specialist access, so clinics, telehealth, and recruitment support reach the counties where patients have the least local care.</p>
   <p class="foot-line">Data web-verified against hospital IBD programs, physician records, and specialty directories. Distances are straight-line.</p>
@@ -789,6 +849,7 @@ function showCounty(d, fips){
       return "";
     })()}
     <div class="info-row"><div class="info-row-label">Estimated IBD patients affected</div><div class="info-big">~${ibd(d).toLocaleString()}</div></div>
+    <div class="info-actions"><button type="button" class="cmp-btn" data-act="compare">Compare with another county</button><button type="button" class="cmp-btn" data-act="report">Print report card</button></div>
   `;
   if (mapSvg && fips){
     mapSvg.selectAll("path.county").attr("stroke-width",1).attr("stroke","#0D0D0D");
@@ -852,7 +913,9 @@ pick.addEventListener("change", ()=>{
 function renderMap(){
 d3.json("https://cdn.jsdelivr.net/npm/vega-datasets@2.8.0/data/us-10m.json").then(us=>{
   const wa = topojson.feature(us, us.objects.counties).features.filter(f=>Math.floor(+f.id/1000)===53);
+  window.waFeatures = wa;
   const waState = topojson.feature(us, us.objects.states).features.find(f=>+f.id===53);
+  window.waState = waState;
   const W=760,H=470;
   const proj = d3.geoMercator().fitSize([W,H], waState);
   const path = d3.geoPath(proj);
@@ -1399,5 +1462,139 @@ body, body *:not(svg):not(svg *){ font-family:'Inter',sans-serif; }
 .findings-note,.sim-note,.foot-line,.chat-disc{ font-size:12.5px !important; }
 body em{ font-style:normal; }
 </style>
+<style id="tabs-css">
+.findings-panel > .findings-note{ display:none; } .findings-panel.open > .findings-note{ display:block; }
+.tabbar{ position:sticky; top:0; z-index:20; display:flex; gap:4px; padding:0 max(16px,calc((100% - 1120px)/2 + 32px)); background:rgba(13,13,13,.96); border-bottom:1px solid var(--rule-soft); overflow-x:auto; }
+.tabbar button{ background:none; border:none; border-bottom:2px solid transparent; border-radius:0; color:var(--bone-faint); font-size:14px; font-weight:500; padding:15px 16px; white-space:nowrap; cursor:pointer; }
+.tabbar button:hover{ color:#fff; }
+.tabbar button.on{ color:#fff; border-bottom-color:#fff; font-weight:700; }
+.tabpanel{ padding-bottom:40px; }
+.story{ max-width:720px; margin:28px 0 8px; }
+.story-step{ display:flex; gap:12px; align-items:flex-start; margin-bottom:12px; font-size:15px; line-height:1.55; color:var(--bone-dim); }
+.story-step i{ font-style:normal; width:26px; height:26px; border-radius:50%; border:1px solid var(--rule); display:flex; align-items:center; justify-content:center; font-size:13px; color:#fff; flex-shrink:0; }
+.story-step strong{ color:#fff; }
+.story-cta,.dl-row{ display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+.cta{ display:inline-block; background:#fff; color:#0d0d0d; border:1px solid #fff; border-radius:6px; padding:10px 16px; font-size:14px; font-weight:700; cursor:pointer; text-decoration:none; }
+.cta.ghost{ background:none; color:#fff; border-color:var(--rule); }
+.cta:hover{ opacity:.88; }
+.info-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.cmp-btn{ background:none; border:1px solid var(--rule); color:#fff; border-radius:6px; padding:7px 12px; font-size:12.5px; font-weight:500; cursor:pointer; }
+.cmp-btn:hover{ border-color:#fff; }
+.compare-section,.method-section{ max-width:1120px; margin:44px auto 0; padding:0 32px; }
+.compare-section .wrap,.method-section .wrap{ padding:0; }
+.cmp-pick{ display:flex; align-items:center; gap:12px; flex-wrap:wrap; margin:14px 0; color:var(--bone-faint); font-size:14px; }
+.cmp-pick select{ min-width:200px; background:#111; color:#fff; border:1px solid var(--rule); border-radius:6px; padding:9px 10px; font-size:14px; }
+.cmp-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.cmp-empty{ color:var(--bone-faint); font-size:14px; grid-column:1/-1; }
+.cmp-card{ border:1px solid var(--rule-soft); border-radius:10px; padding:16px; background:#111; }
+.cmp-card h3{ font-size:18px; font-weight:700; color:#fff; margin:0 0 8px; }
+.cmp-card svg{ display:block; width:100%; height:150px; margin:4px 0 10px; }
+.cmp-row{ display:flex; justify-content:space-between; gap:12px; font-size:13.5px; padding:7px 0; border-top:1px solid var(--rule-soft); color:var(--bone-faint); }
+.cmp-row span:last-child{ color:var(--bone); text-align:right; }
+.cmp-bar{ height:6px; border-radius:3px; background:#222; margin-top:10px; }
+.cmp-bar i{ display:block; height:6px; border-radius:3px; }
+.method-list{ color:var(--bone-dim); font-size:14px; line-height:1.7; padding-left:18px; max-width:720px; }
+.method-list strong{ color:#fff; }
+#reportCard{ display:none; }
+@media(max-width:640px){ .compare-section,.method-section{ padding:0 20px; } .cmp-grid{ grid-template-columns:1fr; } }
+@media print{
+  body.printing-report > *:not(#reportCard){ display:none !important; }
+  body.printing-report #reportCard{ display:block !important; background:#fff; color:#000; padding:32px; font-family:Inter,sans-serif; }
+  #reportCard h1{ font-size:26px; margin:0 0 4px; } #reportCard h2{ font-size:13px; font-weight:400; color:#555; margin:0 0 18px; }
+  #reportCard .rc-row{ display:flex; justify-content:space-between; gap:20px; padding:9px 0; border-top:1px solid #ccc; font-size:14px; }
+  #reportCard .rc-foot{ margin-top:22px; font-size:11px; color:#555; line-height:1.5; }
+}
+</style>
+<div id="reportCard" aria-hidden="true"></div>
+<script>
+/* Tabs, deep links, compare, report card, downloads */
+(function(){
+  var TABS=['overview','map','simulator','chat','method'];
+  var bar=document.getElementById('tabbar');
+  function open(name, scroll){
+    if(TABS.indexOf(name)<0) name='overview';
+    TABS.forEach(function(t){ var p=document.getElementById('tab-'+t); if(p) p.hidden = (t!==name); });
+    bar.querySelectorAll('button').forEach(function(b){ var on=b.dataset.tab===name; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); });
+    var p=document.getElementById('tab-'+name);
+    p.querySelectorAll('.reveal').forEach(function(e){ e.classList.add('in'); });
+    if(('#'+name)!==location.hash){ try{ history.replaceState(null,'','#'+name); }catch(e){} }
+    if(scroll!==false){ var top=document.querySelector('.postbrand').getBoundingClientRect().top+window.pageYOffset; if(window.pageYOffset>top) window.scrollTo({top:top,behavior:'auto'}); }
+  }
+  window.openTab=open;
+  bar.addEventListener('click',function(e){ var b=e.target.closest('button[data-tab]'); if(b) open(b.dataset.tab); });
+  document.addEventListener('click',function(e){ var g=e.target.closest('[data-goto]'); if(g) open(g.dataset.goto); });
+  window.addEventListener('hashchange',function(){ open(location.hash.slice(1),false); });
+  var h=location.hash.slice(1); if(h==='simulator'||h==='map'||h==='chat'||h==='method') open(h,false);
+
+  /* compare */
+  function $(id){ return document.getElementById(id); }
+  function fillSelects(){
+    if(typeof countyData==='undefined'||!countyData||!Object.keys(countyData).length) return false;
+    var keys=Object.keys(countyData).sort(function(a,b){ return countyData[a].name.localeCompare(countyData[b].name); });
+    ['cmpA','cmpB'].forEach(function(id){ var sel=$(id); if(sel.options.length>1) return; keys.forEach(function(k){ var o=document.createElement('option'); o.value=k; o.textContent=countyData[k].name; sel.appendChild(o); }); });
+    return true;
+  }
+  function outline(fips,color){
+    if(!window.waFeatures) return '';
+    var f=window.waFeatures.find(function(x){ return +x.id===+fips; }); if(!f) return '';
+    var proj=d3.geoMercator().fitSize([640,400],window.waState), gp=d3.geoPath(proj), bb=gp.bounds(f);
+    proj.translate([proj.translate()[0]+120-(bb[0][0]+bb[1][0])/2, proj.translate()[1]+75-(bb[0][1]+bb[1][1])/2]);
+    var p=d3.geoPath(proj)(f);
+    return '<svg viewBox="0 0 240 150" role="img" aria-label="Outline of the county"><path d="'+p+'" fill="'+color+'" stroke="#e4e0d6" stroke-width="1.2"/></svg>';
+  }
+  function card(fips){
+    var d=countyData[fips], t=TIERS[d.tier], col=adiColor(d.adi);
+    var n1=d.nt[1]&&d.nt[1].d>0 ? d.nt[1].d+' mi ('+d.nt[1].t+')' : 'In county';
+    return '<div class="cmp-card"><h3>'+d.name+' County</h3>'+outline(fips,col)+
+      '<span class="info-tierbadge" style="background:'+t.color+'22;color:'+t.color+';">Tier '+d.tier+' &middot; '+t.label+'</span>'+
+      '<div class="cmp-row"><span>Access score</span><span style="color:'+col+';font-weight:700">'+d.adi+' / 100</span></div>'+
+      '<div class="cmp-row"><span>Care here</span><span>'+d.care+'</span></div>'+
+      '<div class="cmp-row"><span>Nearest IBD center</span><span>'+n1+'</span></div>'+
+      '<div class="cmp-row"><span>Population</span><span>'+d.pop.toLocaleString()+'</span></div>'+
+      '<div class="cmp-row"><span>Estimated IBD patients</span><span>~'+Math.round(d.pop*0.008).toLocaleString()+'</span></div>'+
+      '<div class="cmp-row"><span>Relies on one physician</span><span>'+(d.single?'Yes':'No')+'</span></div>'+
+      '<div class="cmp-bar"><i style="width:'+d.adi+'%;background:'+col+'"></i></div></div>';
+  }
+  function renderCmp(){
+    var a=$('cmpA').value,b=$('cmpB').value,g=$('cmpGrid');
+    if(!a&&!b){ g.innerHTML='<div class="cmp-empty">Choose two counties.</div>'; return; }
+    g.innerHTML=(a?card(a):'<div class="cmp-empty">Choose the first county.</div>')+(b?card(b):'<div class="cmp-empty">Choose the second county.</div>');
+  }
+  $('cmpA').addEventListener('change',renderCmp); $('cmpB').addEventListener('change',renderCmp);
+  var tries=0,iv=setInterval(function(){ if(fillSelects()||++tries>60) clearInterval(iv); },300);
+  window.addEventListener('scoremodechange',renderCmp);
+
+  /* info-panel buttons */
+  document.getElementById('info').addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]'); if(!b||typeof lastFips==='undefined'||!lastFips) return;
+    if(b.dataset.act==='compare'){
+      fillSelects(); var a=$('cmpA'); a.value=String(lastFips); if(!$('cmpB').value||$('cmpB').value===a.value) $('cmpB').value=''; renderCmp();
+      $('compareBox').scrollIntoView({behavior:'smooth',block:'start'}); setTimeout(function(){ if(!$('cmpB').value) $('cmpB').focus(); },400);
+    } else { printReport(lastFips); }
+  });
+  function printReport(fips){
+    var d=countyData[fips], t=TIERS[d.tier], n1=d.nt[1]&&d.nt[1].d>0 ? d.nt[1].d+' miles ('+d.nt[1].t+', '+d.nt[1].n+' County)' : 'In this county';
+    function row(a,b){ return '<div class="rc-row"><span>'+a+'</span><strong>'+b+'</strong></div>'; }
+    $('reportCard').innerHTML='<h1>'+d.name+' County, Washington</h1><h2>IBD specialist access report card &middot; The 38 Initiative</h2>'+
+      row('Care tier','Tier '+d.tier+' &middot; '+t.label)+row('Access score (0 to 100, higher is harder)',d.adi)+row('Care available here',d.care)+row('Nearest IBD center',n1)+
+      row('Population',d.pop.toLocaleString())+row('Estimated people with IBD (0.8%)','~'+Math.round(d.pop*0.008).toLocaleString())+row('Relies on a single gastroenterologist',d.single?'Yes':'No')+
+      '<div class="rc-foot">The 38 Initiative &middot; the-38-initiative.vercel.app &middot; Distances are straight-line. Estimates use a 0.8% IBD prevalence rate. Provider data verified by hand; last verified '+((typeof DATA_META!=='undefined'&&DATA_META.last_verified)||'2026')+'.</div>';
+    document.body.classList.add('printing-report');
+    var done=function(){ document.body.classList.remove('printing-report'); window.removeEventListener('afterprint',done); };
+    window.addEventListener('afterprint',done); window.print();
+  }
+
+  /* downloads */
+  $('dlCsv').addEventListener('click',function(){
+    if(typeof countyData==='undefined') return;
+    var rows=[['County','Population','Tier','Care','Access score','Nearest Tier 1 (mi)','Est. IBD patients','Single provider']];
+    Object.keys(countyData).forEach(function(k){ var d=countyData[k]; rows.push([d.name,d.pop,d.tier,d.care,d.adi,d.nt[1]?d.nt[1].d:'',Math.round(d.pop*0.008),d.single?'yes':'no']); });
+    var csv=rows.map(function(r){ return r.map(function(v){ v=String(v); return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; }).join(','); }).join('\n');
+    var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='38-initiative-counties.csv'; document.body.appendChild(a); a.click(); a.remove();
+  });
+  var CORRECTION_EMAIL=''; /* set this to the address that should receive corrections */
+  if(CORRECTION_EMAIL){ var c=$('corrLink'); c.hidden=false; c.href='mailto:'+CORRECTION_EMAIL+'?subject='+encodeURIComponent('Correction: The 38 Initiative'); }
+})();
+</script>
 </body>
 </html>
